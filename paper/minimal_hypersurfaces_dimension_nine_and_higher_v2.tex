@@ -1,0 +1,2355 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,enumitem,needspace,graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Optimal-Regularity Yau (1982) Conjecture Holds in All Dimensions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The Optimal-Regularity Yau (1982) Conjecture]{The Optimal-Regularity Yau (1982) Conjecture\\ Holds in All Dimensions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C42; Secondary 49Q05, 49Q20}
+\keywords{minimal hypersurfaces, Yau's conjecture, min-max theory, volume spectrum, singular sets}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25675823}{December 27, 2026, 04:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KSFRP.KDWHP}{mathpreprints.org/KSFRP.KDWHP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that every nonempty closed smooth Riemannian manifold of dimension $D\ge9$ contains infinitely many distinct connected closed minimal hypersurfaces of optimal regularity: each is the support of a multiplicity-one stationary integral $(D-1)$-varifold, smoothly embedded outside a closed singular set of Hausdorff dimension at most $D-8$, with locally stable regular part. No curvature, genericity, or orientability hypothesis is needed. Together with Song's theorem in dimensions three through seven and our earlier theorem in dimension eight, this settles the optimal-regularity form of Yau's infinitude conjecture for every smooth metric on every nonempty closed manifold of dimension at least three.
+
+From dimension nine on, singular sets can have positive Hausdorff dimension, so smooth tubular collars and isolated-singularity exhaustions are unavailable in general. Assuming for contradiction that only finitely many such hypersurfaces exist, we follow Song's core and volume-spectrum strategy on domains with singular boundaries. A finite Riemannian cover defined by crossing parity---the \emph{crossing-parity cover}---places the cut core inside a smooth closed ambient manifold with no hypotheses on tangent cones. We exhaust this core by step-size limits of terminal regions of a one-sided distance-penalized variational scheme at volume-continuity parameters. A spatial distance comparison then forces every nonzero $(D-1)$-varifold in each region with generalized mean curvature small relative to its forcing parameter to meet a fixed inner barrier. Finally, we attach finite weakly contracting warped ends to smooth approximations and apply a localized conformal variation over the singular and high-curvature locus; this realizes each positive limiting cylindrical-end width inside the core with no mass loss.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KSFRP.KDWHP}{mathpreprints.org/KSFRP.KDWHP} and \href{https://github.com/david44hello/paper_minimal_hypersurfaces_dimension_nine_and_higher/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 04:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25675823}{doi:10.5281/zenodo.25675823} (latest \href{https://doi.org/10.5281/zenodo.25675822}{25675822}) \textperiodcentered{} \href{https://github.com/david44hello/paper_minimal_hypersurfaces_dimension_nine_and_higher/tree/v1}{GitHub v1}
+\item \textbf{2027-01-01, 04:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25857633}{doi:10.5281/zenodo.25857633} \textperiodcentered{} \href{https://github.com/david44hello/paper_minimal_hypersurfaces_dimension_nine_and_higher/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean source link (when available):\\[-0.1em]{\scriptsize\url{https://github.com/david44hello/paper_minimal_hypersurfaces_dimension_nine_and_higher/tree/main/lean}}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Minimal hypersurfaces are the critical points of the codimension-one area functional, playing for higher-dimensional manifolds the role that closed geodesics play for surfaces. By the min-max theory of Almgren and Pitts \cite{Pit81} together with the regularity theorem of Schoen and Simon \cite{SS81}, every closed Riemannian manifold of dimension $D\ge3$ admits at least one closed minimal hypersurface, smooth when $3\le D\le 7$ and smoothly embedded outside a closed singular set of Hausdorff dimension at most $D-8$ when $D\ge8$. Motivated by these existence theorems, Yau conjectured in 1982 \cite[Problem~88]{Yau82} that every closed Riemannian three-manifold contains infinitely many distinct closed immersed minimal surfaces.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_yau_dimensions.pdf}
+\caption{Resolution of the optimal-regularity form of Yau's infinitude conjecture across ambient dimensions $D = n+1 \ge 3$ and classes of Riemannian metrics on nonempty closed smooth manifolds. Each panel retains previously proved regimes in pale green and shades unresolved optimal-regularity regimes in hatched gray. Panel~(a) shows the positive-Ricci and Frankel-property theorems of Marques--Neves \cite{MN16,MN17}; (b) adds the $C^\infty$-generic results of Irie--Marques--Neves \cite{IMN18}, Li \cite{Li23}, and Li--Wang \cite{LW25}; (c) adds Song's theorem for every smooth metric in dimensions $3\le D\le 7$ \cite{Son23} and our earlier theorem in dimension $8$ \cite{Goel8}; and (d) shows Theorem~\ref{main}, which yields infinitely many distinct connected closed multiplicity-one minimal hypersurfaces with locally stable regular part and $\dim_{\mathcal H}(\operatorname{Sing})\le D-8$ for every smooth metric in every dimension $D\ge9$. Everywhere smoothness for arbitrary metrics in dimensions $D\ge8$ remains open (Section~\ref{discussion:sec}).}\label{fig:dimensions}
+\end{figure}
+
+\begin{table}[t!]
+\centering
+\caption{Infinitely many distinct connected closed minimal hypersurfaces on nonempty closed smooth manifolds: earlier results and what Theorem~\ref{main} proves (multiplicity-one stationary integral varifolds with locally stable regular part). The ambient dimension is $D = n+1$.}\label{tab:known}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Dimension $D$ & Metrics & Regularity & Proved in\\
+\midrule
+$3$ to $7$ & positive Ricci (or Frankel) & smooth & \cite{MN17}\\
+$3$ to $7$ & every smooth metric & smooth & \cite{Son23}\\
+$8$ & $C^\infty$-generic & smooth, dense & \cite{LW25}\\
+$8$ & every smooth metric & at most finitely many singular points & \cite{Goel8}\\
+$\ge8$ & positive Ricci (or Frankel) & singular set of dimension at most $D-8$ & \cite[Remark~1.6]{MN17}, \cite{MN16}\\
+$\ge8$ & $C^\infty$-generic & singular set of dimension at most $D-8$ & \cite{Li23}\\
+\textbf{$\boldsymbol{\ge9}$} & \textbf{every smooth metric} & \textbf{singular set of dimension at most $\boldsymbol{D-8}$} & \textbf{Theorem~\ref{main}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The higher-dimensional form of Yau's question asks whether every nonempty closed smooth Riemannian manifold of dimension $D\ge3$ contains infinitely many distinct connected closed minimal hypersurfaces of optimal regularity: smooth for $3\le D\le 7$, and smoothly embedded off a closed singular set of Hausdorff dimension at most $D-8$ for $D\ge8$. The arbitrary-metric statement goes well beyond generic or positively curved results. Symmetric and geometrically natural metrics are rarely generic, and positive-dimensional singularities occur unavoidably along smooth families of metrics. Throughout this paper we write the ambient dimension as $D=n+1\ge9$, so hypersurfaces have dimension $n\ge8$ and optimal regularity bounds the Hausdorff dimension of the singular set by $n-7=D-8$. We prove this conjecture for every smooth metric from dimension nine on.
+
+\paragraph{The main theorem.}
+In an ambient manifold of dimension $n+1$, an integral $n$-varifold records a countably $n$-rectifiable set with positive integer multiplicity almost everywhere and its approximate tangent planes, with locally finite weighted $n$-dimensional area. We call it stationary if its first variation vanishes for every compactly supported smooth ambient vector field. The \emph{regular part} of its support consists of the points near which it is a smooth embedded hypersurface, and the remaining closed subset is the \emph{singular set}. \emph{Optimal regularity} means that this singular set has Hausdorff dimension at most $n-7$. The regular part is \emph{locally stable} if each point of the support has an ambient neighborhood on which compactly supported normal variations of the regular part have nonnegative second variation of area.
+
+\begin{theorem}\label{main}
+Let $(M^{n+1},g)$ be a nonempty closed smooth Riemannian manifold, $n\ge8$.
+There are infinitely many distinct connected closed supports of
+multiplicity-one stationary integral $n$-varifolds on $M$,
+each smoothly embedded away from a closed set of Hausdorff dimension
+at most $n-7$. Each has locally stable regular part in the sense just defined.
+\end{theorem}
+
+The bound $n-7$ equals the ambient dimension minus eight, so in dimension nine Theorem~\ref{main} permits a singular set of Hausdorff dimension at most one. We count distinct supports, so a fixed stationary varifold taken with increasing integer multiplicities counts only once. We may work on a single connected component of $M$, and we impose no genericity, curvature, or orientability hypothesis.
+
+\paragraph{What was known.}
+Figure~\ref{fig:dimensions} and Table~\ref{tab:known} summarize the known results, and Figure~\ref{fig:mechanism} contrasts the proof mechanism with lower dimensions. We study the number of closed minimal hypersurfaces; Yau's conjecture on the first Laplace eigenvalue of a minimal hypersurface is a separate problem.
+
+In dimensions $3\le D\le 7$, min-max minimal hypersurfaces (and more generally locally stable ones with $\mathcal{H}^{D-3}(\operatorname{Sing})=0$) are smooth by \cite{SS81}. In this range, Marques and Neves \cite{MN17} combined Almgren--Pitts min-max theory with the sublinear width bounds of Gromov and Guth to prove infinitude under positive Ricci curvature, and more generally under the Frankel property that any two closed embedded minimal hypersurfaces intersect. They also recorded the higher-dimensional counterpart allowing singular sets of Hausdorff dimension at most $D-8$ \cite[Remark~1.6]{MN17}, \cite{MN16}. Using the Weyl law for the volume spectrum proved by Liokumovich, Marques, and Neves \cite{LMN18}, Irie, Marques, and Neves \cite{IMN18} showed that for a $C^\infty$-generic metric in dimensions $3\le D\le 7$ the union of closed embedded minimal hypersurfaces is dense, and Marques, Neves, and Song \cite{MNS19} proved equidistribution. In the same dimensions, Zhou \cite{Zho20} proved the Multiplicity One Conjecture for bumpy metrics, while Song \cite{Son23} established infinitude for every smooth metric without genericity or curvature assumptions.
+
+In dimensions $D\ge8$, stable minimal hypercones can produce singularities, and compactness relies on the regularity theory of Schoen--Simon \cite{SS81} and Wickramasekera \cite{Wic14}. Li \cite{Li23} proved infinitude with optimal regularity for $C^\infty$-generic metrics in every dimension $D\ge8$, and Li and Wang \cite{LW25} proved that for $C^\infty$-generic metrics in dimension $8$ the union of closed, smooth, embedded minimal hypersurfaces is dense, with nondegeneracy and multiplicity one for min-max realizations. Our earlier paper \cite{Goel8} proved the conjecture for every smooth metric in dimension $8$, where singular points are isolated, and stated the arbitrary-metric case in all dimensions $D\ge9$ as Conjecture~6.1. Theorem~\ref{main} proves that conjecture.
+
+\paragraph{The barrier from dimension nine on.}
+In dimension eight, the Simons cone \cite{BDGG69,Sim68} gives an isolated point singularity, which has zero $W^{1,2}$-capacity and blows up radially to a cone with a smooth link. From dimension nine on, even an area-minimizing cone can have a positive-dimensional singular set, as happens for the product of the Simons cone with a line $\mathbb{R}\times C^7$. Because singular points need not be isolated, we can neither extract an exhaustion by smooth constant-mean-curvature boundaries from an isolated-singularity flow nor build a smooth tubular collar around every core boundary.
+
+\paragraph{Relation to earlier work and scope.}
+We follow the core and volume-spectrum strategy of Song \cite{Son23} in the form developed in \cite{Goel8}. From \cite{Goel8} we retain the core area comparisons, the all-dimensional relative mod-$2$ annular selection (Appendix~D there), the single-ball parity argument on a regular patch, and the height-shift sweepout argument on product ends (Appendix~E there). Section~6 of \cite{Goel8} already pointed out that much of the argument extends to higher dimensions once the core admits either a smooth exhaustion or a singular collar supporting distance-based avoidance. Here we eliminate the need for any smooth exhaustion. The proof rests on the following new ingredients:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item the \emph{crossing-parity cover}, a finite Riemannian cover defined by mod-$2$ crossing numbers that places the cut core inside a smooth closed manifold with no assumptions on tangent cones at singular points;
+\item an exhaustion of the core by step-size limits of terminal regions of a one-sided distance-penalized variational scheme, paired with a spatial distance comparison that yields avoidance even when every exhaustion boundary is singular;
+\item finite weakly contracting warped ends combined with a localized conformal metric variation over the singular and high-curvature locus, which controls bad-set mass and recovers the limiting cylindrical-end widths;
+\item a width-gap estimate measured on connected components of the \emph{regular part} of each exhaustion boundary before any smoothing is performed.
+\end{enumerate}
+Both the boundary of the core and the boundaries of the exhausting regions $\Omega_c$ may be singular; only the approximating domains $P_i$ to which the finite ends are attached are smooth. The compactness and local regularity steps rely in an essential way on the prescribed-mean-curvature theorems of Bellettini and Wickramasekera \cite{BW19}. The relative min-max framework goes back to Pitts \cite{Pit81} and to Li and Zhou \cite{LZ21}.
+
+Theorem~\ref{main} counts distinct supports. The limiting width realizations produced in Theorem~\ref{collar:realization} may carry integer multiplicity greater than one, and any one-sided component appears with even multiplicity. We do not assert that the hypersurfaces are everywhere smooth or that their union is dense, and we obtain neither a Morse index bound nor a sequence of hypersurfaces whose areas tend to infinity.
+
+\subsection*{Idea of the proof}
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_mechanism.pdf}
+\caption{Geometric comparison of cylindrical-end confinement under the contradiction hypothesis that only finitely many walls exist. (a) In dimensions $3\le D\le 7$ \cite{Son23} and $D=8$ \cite{Goel8}, smooth collars or forced-MCF smooth exhaustions support straight cylindrical ends, whereas from $D=9$ on a minimal wall can carry a positive-dimensional singular set (modeled on $\mathbb{R}^{D-8}\times C^7$) with no smooth Fermi collar or isolated-point capacity cutoff. (b) In this paper ($D\ge9$), the crossing-parity cover $(N,g)$ (Lemma~\ref{core:cuts}) embeds the cut chamber $U$ in a smooth closed manifold; step-size limits $\Omega_c\uparrow U$ of a one-sided distance-penalized scheme at volume-continuity parameters $c\downarrow 0$ support spatial avoidance for varifolds with mean curvature at most $c/2$ (Theorem~\ref{exhaustion:package}); and finite weakly contracting warped ends attached to smoothings $P_i$ of $\overline{\Omega_c}$, paired with a localized conformal variation $\zeta_i$ on the bad-curvature cover $D_6\subset D_9$ of $\Gamma_c=\partial\Omega_c$, recover each positive limiting width $w_p=\lim_{c\downarrow 0} b_p(c)$ inside $U$ (Theorem~\ref{collar:realization}).}\label{fig:mechanism}
+\end{figure}
+Suppose for contradiction that $(M^{n+1},g)$ contains only finitely many connected closed locally stable minimal hypersurfaces of optimal regularity, which we call \emph{walls}. As in \cite{Goel8,Son23}, we cut $M$ along a disjoint family of walls to isolate a core chamber $U$ whose boundary is inward minimizing, in which any two interior walls intersect, and in which every interior wall has effective area (counted twice if one-sided) strictly larger than the largest boundary area $A_0$.
+
+When boundary walls carry positive-dimensional singular sets, taking an intrinsic metric completion near the singular set becomes intractable. In Section~\ref{core:sec} we bypass metric completion altogether. We pass to the finite cover determined by the kernel of the homomorphism on $\pi_1(M)$ that counts transversal crossings modulo two with each wall; this homomorphism is well-defined because curves and homotopies avoid singular sets of codimension at least $8$. We call this finite Riemannian cover the \emph{crossing-parity cover} (Lemma~\ref{core:cuts}). Every complementary chamber lifts isometrically to an open domain $U$ inside a smooth closed ambient manifold $(N,g)$ whose boundary walls are disjoint and two-sided, with all distances measured smoothly in $N$.
+
+In Section~\ref{exhaustion:sec} we avoid forced mean curvature flow and make no attempt to keep the exhausting leaves smooth. Instead, we fix an interior obstacle $K_0\Subset U$ containing all interior walls, start from an initial minimizer $E_0\Supset K_0$, and run a discrete one-sided variational scheme in the spirit of Almgren, Taylor, and Wang \cite{ATW93}. At forcing parameter $c>0$ and step size $h>0$, each step minimizes $P(E)+c|E|$ plus a distance penalty from the preceding set; we take the terminal union and then send $h\downarrow 0$.
+
+The resulting regions $\Omega_c\uparrow U$ have boundaries $\Gamma_c=\partial\Omega_c$ of constant outward mean curvature $c$ that may still carry singular sets of dimension at most $n-7$. They never develop zero-volume slits because the prescribed-mean-curvature compactness theory of Bellettini and Wickramasekera \cite{BW19}, paired with the global first variation formula, equates limiting varifold mass with perimeter at positive forcing. At continuity points of $c\mapsto |\Omega_c|$, an elementary spatial obstacle-cut comparison on the ambient distance function forces the support of every nonzero varifold in $\Omega_c$ with mean curvature at most $c/2$ (in particular, stationary under small conformal perturbations) to meet the fixed inner barrier $\overline{E_0}$ (Theorem~\ref{exhaustion:package}).
+
+In Section~\ref{collar:sec} we approximate $\overline{\Omega_c}$ by smooth domains $P_i$ with boundaries $G_i=\partial P_i$ and attach finite weakly contracting warped ends $G_i\times [0,L]$ with $L=r^{-5/4}$ and contraction rate $\kappa=r^{3/2}$. Because rounding the positive-dimensional singular set of $\Gamma_c=\partial\Omega_c$ destroys any uniform curvature bound near $\operatorname{Sing}\Gamma_c$, we cover $\operatorname{Sing}\Gamma_c$ and the high-curvature locus $\{|A|>C_c/r\}$ by $O_c(r^{7-n-1/2})$ balls (Lemma~\ref{collar:cover}). We then turn on a localized conformal bump $e^{2t\zeta_i}$ over the enlarged cover $D_6\subset D_9$ and select a min-max varifold $V_i$ at a differentiability point of the width $w_i(t)$ (Lemma~\ref{collar:selection}).
+
+The bound on $w_i'(t)$ squeezes the mass of $V_i$ over the singular tube $D_6$ down to $O_{c,p}(r^{13/4})$. After we separate the interior limit from $\partial U$ (Lemma~\ref{collar:separation}) and apply avoidance, an outward variation test \eqref{collar:outward} on the contracting warped end eliminates all remaining mass on the seam and end down to $O_{c,p}(r^{3/4})\to 0$ (Lemma~\ref{collar:loss}). We send $i\to\infty$, then $r\downarrow 0$, and finally $c\downarrow 0$ along an admissible subsequence to realize each positive subsequential limit $w_p=\lim_{c\downarrow 0} b_p(c)$ by a stationary integral varifold compactly inside $U$, with even multiplicity on any one-sided wall (Theorem~\ref{collar:realization}).
+
+Finally, Section~\ref{spectrum:sec} bounds the width increment $b_{p+1}(c)-b_p(c)$ from below by $A_c$, the largest area of a connected component of the \emph{regular part} $\operatorname{reg}\Gamma_c$ before any smoothing (Proposition~\ref{spectrum:bounds}). Passing to common limits $A_c\to A_*$ and $b_p(c)\to w_p$, we trap the normalized widths $w_p/A_*$ inside the set of positive integer multiples of finitely many real numbers strictly greater than one. This contradicts Song's arithmetic counting lemma \cite[Lemma~14]{Son23} and proves Theorem~\ref{main}. To keep the main text focused on the geometric mechanism, several technical proofs for Sections~\ref{core:sec}--\ref{collar:sec} are collected in Appendices~\ref{app:closed}--\ref{app:collar}.
+
+\section{Cutting along singular walls and selecting the core}\label{core:sec}
+
+Let $(M^{n+1},g)$ be closed and connected, $n\ge8$.
+All measures of area below are $n$-dimensional.
+For this argument a \emph{wall} is a connected closed support of a
+stationary integral hypersurface of multiplicity one, embedded off a
+closed singular set of Hausdorff dimension at most $n-7$, locally stable
+on its regular part. Here local stability means, as in the Introduction, that each point of the
+support has a neighborhood on which compactly supported normal variations
+of the regular part have nonnegative second variation. Sidedness refers
+to the normal line bundle on the regular part. Suppose, seeking a
+contradiction, that the family of walls in $M$ is finite.
+
+We follow the good-core argument of \cite[\S2 and Appendix~A]{Goel8} and the
+strategy of \cite{Son23}. The cutting argument is different.
+In place of \cite[Lemma~A.2]{Goel8} we use crossing parity.
+At a singular point we do not require a unique tangent cone, a smooth
+link, or a parametrization of intrinsic metric completion. A finite
+cover will give a smooth ambient space for the entire cut domain.
+All distances to its boundary are ambient distances. Throughout
+this section $|S|$ denotes the area of a hypersurface $S$.
+
+\needspace{6\baselineskip}
+\subsection{Components and cuts}
+
+\begin{lemma}\label{core:decompose}
+The connected components of the compact support of a locally stable
+stationary integral hypersurface of the indicated regularity in a smooth
+open manifold are finitely many disjoint walls. Each has connected
+regular part and carries a single positive integer multiplicity.
+\end{lemma}
+\begin{proof}
+On the regular locus the multiplicities are locally constant by
+stationarity. Take one connected component of that locus with unit
+weight. Its area in a ball of small radius $r$ is at most $C r^n$
+by domination and monotonicity for the original varifold
+\cite{All72}. To see stationarity across the singular set, cover
+that set by finitely many balls $B_{r_j}$ with $\sum r_j^{n-1}$
+arbitrarily small. Cut test fields off using the maximum of cutoffs
+equal to one in these balls, supported in their doubles, with
+gradients bounded by $C/r_j$. The integral of the cutoff gradient
+is bounded by $C\sum r_j^{n-1}$. Lipschitz cutoffs away from the
+singular set can equivalently be approximated on the regular part.
+The same argument with squared gradients costs $C\sum r_j^{n-2}$
+when needed.
+
+Different such stationary supports can meet only on the singular set.
+They are disjoint by the stationary maximum principle
+\cite{Ilm96,Wic14}, in the form of \cite[Theorem~19.1(a)]{Wic14}.
+Each has mass bounded below by a fixed positive number by monotonicity
+at a regular point in a uniform ambient ball. There are finitely many,
+and they exhaust the support since the singular set has zero area.
+They therefore have the asserted regular loci and local stability.
+\end{proof}
+
+\begin{lemma}\label{core:cuts}
+Cut along a finite disjoint collection of walls in $M$. Every connected
+component $W$ of their complement lifts diffeomorphically by a local
+isometry to an open set in a closed connected Riemannian finite cover.
+Its closure $\widehat W$ has interior precisely that lift. Its boundary
+consists of disjoint two-sided walls. Each lifted boundary wall is a one-sheeted cover of a two-sided
+wall or a two-sheeted cover of a one-sided wall. The perimeter of $\widehat W$ equals the sum of their areas.
+\end{lemma}
+\begin{proof}
+Take the cover corresponding to the kernel of the homomorphism from
+$\pi_1(M)$ counting transversal crossings modulo two, one coordinate
+for each wall. Curves and their homotopies can avoid the union of
+singular sets. Indeed, on the part to be moved use a finite-dimensional
+smooth family of perturbations submersive in the parameters, fixed on
+a collar of any prescribed boundary already avoiding the singular
+sets. Such perturbations are obtained from flows of finitely many
+local fields spanning the tangent spaces with a cutoff on the
+parameterized curve or surface. In submersion charts the inverse
+image of the singular sets has dimension at most the parameter
+dimension plus $2-8$. Its projection to parameter space is null.
+One can also arrange transversality to the smooth loci. The mod-two
+boundary count on a perturbed homotopy gives invariance of all the
+crossing numbers. This proof in a coordinate ball also shows local
+two-sidedness on the regular locus there. A reversing normal loop
+would have a transverse pushoff with one crossing and a bounding
+disk with even crossing count.
+
+Every loop in $W$ has trivial monodromy. Upstairs the complement of
+the walls has locally constant labels from the crossing vector of
+any path from a fixed base point, which we take over $W$ and away from the walls. Only the corresponding bit flips
+across a regular wall patch. Over a connected regular wall the
+monodromy of the cover is exactly reversal of its normal line in the
+corresponding coordinate. Push a loop slightly in its normal bundle,
+taking the displacement nowhere zero for a preserving loop and with
+one transverse zero for a reversing loop. Other walls are disjoint,
+so the other bits stay fixed. This computes the covering degree of
+each connected regular lift, and each is two-sided.
+
+By Lemma~\ref{core:decompose} applied to the inverse image, the
+closures of those lifts are disjoint walls. Over any small evenly
+covered ball about a singular point, shrink the ball so that each
+local sheet of the covering meets just the lifted wall through
+that lift of the point. This is possible by finiteness and disjointness.
+Density of the regular locus gives the same degree at the singular
+point as over nearby regular points.
+
+On a connected regular lift, each of the two labeled side germs lies
+in a single chamber by local constancy. The two chambers are distinct
+because the labels differ. In a small connected coordinate ball at
+any point of the lifted wall, meeting no other lifted wall, a complement
+point can be joined to a regular wall patch by a curve avoiding
+singularities and transverse to the regular part. Stop it at its first
+crossing. Thus every such point belongs to the chamber indicated by
+its side label. Both sides approach every singular point. This proves
+the closure and boundary assertions, and shows there are finitely many
+chambers. Gauss--Green on the regular patches extends across the
+singular set by the same cutoff argument as above, now with ambient
+volume. This proves the perimeter assertion.
+\end{proof}
+
+A further disjoint cut is compatible with the old cut by adding a
+crossing coordinate. Over neighborhoods of the old boundary disjoint
+from the new wall this extra cover is trivial. Each incident old
+boundary component is inherited intact by just one of the new pieces
+of a given chamber. Indeed its inner regular germ is connected along
+the wall, and all nearby interior points reach this germ by the
+first-crossing argument. For a connected interior wall the chamber
+minus the wall has at most two components by the same argument and
+connectedness of the regular locus. A one-sided wall has connected
+complement there, since the two germs are joined along a reversing
+loop. All these statements use walls in the open chamber identified
+with their compact images downstairs.
+
+\subsection{Perimeter minimization with prescribed exterior}
+
+Write $P$ for perimeter. For a cut domain work in an open ambient
+neighborhood obtained by adjoining disjoint small exterior
+neighborhoods at its boundary walls. Assign the value zero or one
+to each exterior neighborhood in its entirety. Perimeters include
+the jumps at the walls but no cost at the outer edge of the ambient
+neighborhood. Sets are understood up to volume zero.
+
+\begin{lemma}\label{core:separation}
+A perimeter minimizer with these exterior data exists. Its perimeter
+varifold is the possibly empty sum of some entire boundary walls and finitely many
+two-sided interior walls, with disjoint supports. At each interior
+wall the minimizing phase minimizes perimeter against all compact
+changes in a neighborhood of the whole wall.
+\end{lemma}
+\begin{proof}
+The direct method gives a minimizer $F$. As in
+\cite[proof of Lemma~2.3, Step~1]{Goel8},
+near a regular wall point each side of the wall is locally perimeter
+minimizing. Indeed, on a sufficiently small smooth disk the Dirichlet
+Jacobi operator is invertible with positive first stability eigenvalue.
+The local family of minimal graphs with small constant boundary
+displacements foliates a smaller neighborhood by the implicit
+function theorem and positivity of the Jacobi derivative. Its unit
+normals calibrate the leaves. For exterior value one, intersect an
+unconstrained competitor with the exterior side and use this local
+minimality for the intersection. The union with that side is
+admissible. Perimeter submodularity then proves unconstrained local
+minimality of $F$. For value zero use complements. Thus the perimeter
+varifold $V$ of $F$ is stationary off the singular sets of the old
+walls and has minimizing-boundary regularity there \cite{Fed70,Sim83}.
+
+At a singular wall point fill the whole interior portion of a small
+ball for exterior value one, or empty it for value zero. For almost
+every radius comparison bounds $\|V\|(B_r)$ by the area of the sphere
+plus the old wall area there, at most $C r^n$. This bound extends to
+all sufficiently small radii by monotonicity of ball masses in the
+radius. The cutoff proof of Lemma~\ref{core:decompose} now gives
+stationarity on the entire neighborhood.
+
+Consider an old wall $S$. At any contact on its regular part the
+support lies to one side. The smooth barrier maximum principle
+\cite{SW89,Whi10} makes the contact set open as well as closed in
+that connected regular part. If it is nonempty, $V$ dominates $|S|$:
+the support contains the smooth part and $V$ has integral density at
+least one there almost everywhere, by rectifiability and monotonicity.
+Subtract $|S|$. The stationary residual has zero mass on that regular
+part since the perimeter varifold has multiplicity one.
+Any further regular contact would again force local containment,
+hence positive mass there. In either case the remaining stationary
+integral varifold can meet $S$ only in its singular set, which is
+impossible by \cite[Theorem~19.1(a)]{Wic14}.
+
+Thus the remaining support is compactly interior, so ordinary
+minimizing-boundary regularity, stability and Lemma~\ref{core:decompose}
+apply. The phase orients the normals on its regular boundary.
+Separation gives the asserted neighborhoods, where the constraint
+is inactive.
+\end{proof}
+
+\subsection{Choice of the core}
+
+Call a boundary wall inward minimizing if, for some ambient open
+neighborhood of it disjoint from the other walls, deleting a subset
+of the chamber compactly supported in this neighborhood cannot reduce
+the perimeter of the chamber. Equivalently one can prescribe the empty
+exterior there and compare with the full chamber. Complementation
+gives the reversed assignment. For an interior wall, minimizing on a
+side means that the corresponding new boundary wall after cutting
+has this property.
+
+Among the chambers all of whose boundary walls are inward minimizing
+choose one of least volume, and among ties one with the most boundary
+walls. This finite choice includes the uncut manifold as a candidate.
+Denote the chosen lift by $U$, its closure by $\widehat U$ and its
+ambient cover by $(N,g)$. The following comparisons adapt
+\cite[Proposition~2.5 and its proof in Appendix~A]{Goel8}.
+
+No interior wall minimizes on any side. Indeed, cutting along a
+one-sided wall with this property adds one minimizing boundary at
+the same volume. For a separating wall keep the minimizing side, of
+strictly smaller volume. For a nonseparating two-sided wall, if both
+sides minimize, cutting adds two minimizing boundaries at the same
+volume. This also shows, without using the remaining case, that
+there is no interior two-sided wall minimizing on both sides.
+
+In the remaining case call the new walls $S^+$ (minimizing) and
+$S^-$ (nonminimizing). Prescribe exterior zero at $S^-$ and one
+elsewhere. The full chamber cannot minimize by a deletion near $S^-$.
+Any nonconstant interior phase would yield an interior wall minimizing
+on both sides by Lemma~\ref{core:separation}, impossible even in the
+original $U$. Indeed in a neighborhood of that new interior wall
+the phase gives a choice of side, and replacing it by any competitor
+obtained by deleting from that side or adding from the other gives
+the two minimizing inequalities. The covering projects injectively
+on the open chamber, so these comparisons persist in $U$.
+Thus the empty chamber minimizes. If there was any old
+boundary, its area adds to $|S^+|$ in the empty competitor, which
+then costs more than the full one. Without an old boundary the costs
+are equal, also impossible.
+
+Two disjoint interior walls would, after cutting, give a chamber
+adjacent to both. Use an arc between the walls transverse to both
+and avoiding their singular sets, and take the portion between
+consecutive crossings of different types. Assign zero to one
+incident new wall and one to the other, with arbitrary values at
+the remaining walls. Both constant interior phases can be improved,
+one by deletion and one by addition near a nonminimizing boundary.
+A nonconstant minimizer would supply the same prohibited two-sided
+interior wall. This proves the intersection property. Applying this
+argument to the two new walls of a single two-sided nonseparating
+cut excludes that case too.
+
+For a separating interior wall $\Sigma$, on each cut piece prescribe
+zero at the new wall and one at all old walls. Only the empty
+interior phase can minimize, and the full one admits strict improvement.
+Thus $|\Sigma|$ strictly exceeds the sum of the old wall areas there.
+For a one-sided wall the same comparison gives $2|\Sigma|$ strictly
+larger than the sum of all old wall areas.
+
+The chosen core $U$ necessarily has nonempty boundary: otherwise $U=M$ would be closed with every pair of walls intersecting, contradicting the sublinear growth of the ambient $p$-widths $\omega_p(M)$ by a Lusternik--Schnirelmann argument. The full verification is given in Appendix~\ref{app:closed}.
+
+\begin{proposition}[Core data]\label{core:package}
+Suppose that $M$ contains only finitely many walls. Then there are a closed connected finite
+Riemannian cover $(N,g)$, an open connected $U$ projecting injectively
+to $M$, and $\widehat U=\overline U$ with interior $U$ and nonempty
+boundary consisting of disjoint two-sided walls $S_1,\ldots,S_q$.
+All are inward minimizing. Put $A_0=\max_j |S_j|$. The finite list
+$\Sigma_1,\ldots,\Sigma_R$ (possibly empty) of walls contained in $U$ has pairwise
+intersecting members and admits $\varepsilon_0>0$ such that
+\[
+ d_i|\Sigma_i|>A_0+4\varepsilon_0,\qquad
+ d_i=\begin{cases}1&\Sigma_i\text{ two-sided},\\
+                    2&\Sigma_i\text{ one-sided}.\end{cases}
+\]
+No interior wall minimizes on a side. There exists $\delta>0$ so
+that the closed $\delta$-neighborhoods of the $S_j$ are disjoint,
+avoid all the interior walls and are contained in the neighborhoods in which
+the respective $S_j$ are inward minimizing. There is a compact connected smooth
+domain $K_0\Subset U$ containing in its interior all $\Sigma_i$ and
+$\widehat U\setminus\bigcup_j N_{\delta/2}(S_j)$, where $N_t$
+denotes the open ambient $t$-neighborhood.
+\end{proposition}
+\begin{proof}
+Only the choices of the constants and of $K_0$ remain. Each interior
+wall projects to a wall downstairs, since the projection is an
+injective local isometry on $U$ and the wall is compact.
+The strict comparisons and finiteness give the asserted gap, with any
+positive $\varepsilon_0$ allowed for an empty list. Choose $\delta$
+small by compactness, keeping a fixed interior ball away from the
+collars. Cover the prescribed compact set by finitely many interior
+balls, join their centers by interior arcs, and take a connected
+smooth neighborhood with compact closure in $U$ by a regular level
+of a cutoff function.
+\end{proof}
+
+\section{Exhaustion without smooth leaves}\label{exhaustion:sec}
+
+Work under the finiteness assumption and in the notation of
+Proposition~\ref{core:package}. Let $U$ denote the open chamber in the
+closed ambient cover $(N^{n+1},g)$, with closure $\widehat U$.
+Write $|E|$ for the volume of a set $E$, while $|S|$ is still the area of a hypersurface $S$. Write $P(E)$ for perimeter in $N$ and
+$\mathcal F_c(E)=P(E)+c|E|$. We call $c$ the forcing, and we call $K_0$, which all competitors contain, the obstacle. All orders on finite-perimeter sets are
+understood modulo null sets. Put
+$[E]=\operatorname{spt}(\mathbf1_E\,d\operatorname{vol}_g)$, so distance
+to a set used in a penalty will be distance to $[E]$.
+We say that the boundary of $E$ has outward mean curvature $c$, and write $H^{\rm out}=c$, when the mean curvature vector is $c\nu$
+with $\nu$ the exterior unit normal:
+$\delta |\partial^* E|(X)=-c\int_E\operatorname{div}_g X$.
+
+In \cite[Sections 2--4]{Goel8} smooth constant-mean-curvature barriers
+and an expanding forced flow give the avoidance needed for the widths
+(see Lemma~4.4 there and its proof in Appendix~D).
+Here a one-sided distance penalty, in the spirit of the time discretization
+of Almgren, Taylor and Wang \cite{ATW93}, gives a different construction.
+We use only terminal regions. In particular we need neither identification
+of an evolving interface nor any regular value for a family of hypersurfaces.
+
+Here an embedded boundary of optimal regularity has a single smooth
+sheet near each regular point, with the open phase on just one side.
+The remaining closed set has Hausdorff dimension at most $n-7$.
+Strong stability for curvature $c$ refers to the second variation of
+$\mathcal F_c$ on all compactly supported normal variations of the
+regular part, with no volume constraint.
+
+\begin{theorem}\label{exhaustion:package}
+There exist $c_0>0$, a connected open set $E_0$ with $K_0\Subset E_0\Subset U$,
+and connected open sets $\Omega_c$ for a sequence $c\downarrow0$,
+$0<c<c_0$, with the following properties.
+\begin{enumerate}
+\item $E_0\Subset\Omega_c\Subset U$. The $\Omega_c$ increase as $c$
+decreases and exhaust $U$. The boundaries of $E_0$ and $\Omega_c$
+are embedded, with optimal regularity, of constant outward mean curvature
+$c_0$ and $c$ respectively, and strongly stable on their regular parts.
+They are the supports of their perimeter measures.
+\item $\Omega_c$ minimizes $\mathcal F_c$ against all
+$K_0\subset F\subset\Omega_c$. In each of the disjoint wall collars, that is, the $\delta$-neighborhoods of the $S_j$ in
+Proposition~\ref{core:package}, the area of
+$\Gamma_c=\partial\Omega_c$ is at most the corresponding boundary
+area of $E_0$, which in turn is at most
+$\mathcal H^n(S_j)+\varepsilon_0$ in the collar of $S_j$.
+\item Let $Z$ be the support, relative to $\Omega_c$, of a nonzero
+$n$-varifold with locally bounded first variation there, absolutely
+continuous with respect to its weight and with mean curvature bounded
+by $c/2$. Then $Z\cap\overline E_0\ne\emptyset$.
+In particular this applies to the support of any nonzero $n$-varifold
+stationary in $(\Omega_c,e^{2f}g)$ with $f$ smooth and
+$n|\nabla f|_g\le c/2$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{An upper bound for the Laplacian of distance}
+
+\begin{lemma}\label{exhaustion:distance}
+Let $b\ge0$ and use $\Delta=\operatorname{div}\nabla$.
+Suppose $D$ is open with nonempty complement and at each $y\in\partial D$ there is, in a
+neighborhood of $y$, an $n$-varifold supported in $D^c$ with $y$ in its
+support and $|\delta V(X)|\le b\int |X|\,d\|V\|$ for every compactly
+supported smooth vector field in that neighborhood. For
+$d=\operatorname{dist}(\cdot,D^c)$,
+\[
+             \Delta d\le b+C d\qquad(0<d<\rho)
+\]
+in distributions. Both $C$ and $\rho>0$ depend only on the ambient
+geometry.
+\end{lemma}
+
+\begin{proof}
+First, a smooth function $w$ with a local maximum on $\operatorname{spt}\|V\|$
+at $y$, $\nabla w(y)\ne0$, satisfies
+\[
+ \operatorname{tr}_{\nabla w(y)^\perp}\nabla^2w(y)\le b|\nabla w(y)|.
+\]
+Indeed, if this fails, subtract the value at $y$ and the fourth power
+of the distance to $y$ to obtain a strict maximum zero.
+On a small ball the trace on all $n$-planes $T$ sufficiently close to
+$\nabla w^\perp$ exceeds $b|\nabla w|$ by a fixed positive amount.
+On the remaining planes $|\operatorname{proj}_T\nabla w|$ is bounded
+below. For small $\eta>0$ take $\psi(s)=\exp(-1/(s+\eta))$
+for $s>-\eta$ and zero otherwise. Test with $\psi(w)\nabla w$,
+cut off near the boundary of the ball where $\psi(w)$ vanishes on
+the support. The extra term in the tangential divergence is
+$\psi'(w)|\operatorname{proj}_T\nabla w|^2$. Since $\psi'/\psi\ge
+\eta^{-2}$ on $-\eta<w\le0$, the first variation bound is violated.
+
+Take $\rho$ smaller than one quarter of the injectivity radius.
+Distance is locally semiconcave on the indicated region: locally
+it is the infimum of smooth distances to possible nearest points,
+with uniformly bounded upper Hessians there. Thus it has a second
+order expansion almost everywhere, and the singular part of its
+distributional Laplacian is nonpositive (see \cite{CS04}).
+At such a point $x$ let $y$ be a foot, $r=d(x)$, $\gamma$ the unit-speed
+minimizing geodesic from $y$ to $x$ and $P:T_yN\to T_xN$ parallel
+translation. We have $\nabla d(x)=\dot\gamma(r)$ and the quadratic
+term along this direction is zero by equality of distance along
+the segment. Choose a smooth lower test $\phi$ for $d$ at $x$ with
+Hessian $\nabla^2d(x)-\epsilon g$, by its quadratic expansion.
+
+For $v$ near zero in $T_yN$ set
+\[
+ w(\exp_y v)=\phi(\exp_x Pv)-
+             \operatorname{dist}(\exp_x Pv,\exp_y v).
+\]
+This is nonpositive on $D^c$, zero at $y$, with gradient $\dot\gamma(0)$.
+In a unit direction perpendicular to $\dot\gamma(0)$ the second derivative
+of the distance term is at most $C r$: vary $\gamma$ by the exponential
+of the parallel field with that initial value. The endpoint curves are
+geodesics and the index form of the parallel field is bounded above
+by $r\|\operatorname{Rm}\|_\infty$. The length majorizes distance with
+equality at zero. Tracing gives $b\ge\Delta d(x)-n\epsilon-Cr$ by
+the first assertion. Let $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{Cutting a minimizing region}
+
+\begin{lemma}\label{exhaustion:cut}
+Let $D,d,b,C,\rho$ be as in Lemma~\ref{exhaustion:distance}.
+Suppose $K_0\subset E\subset D$ with $P(E)<\infty$ and for
+every $K_0\subset F\subset E$ of finite perimeter
+\[
+             P(E)+c|E\setminus F|\le P(F),\qquad c>b .
+\]
+Assume either $[E]\Subset D$ or that $\partial D$ is a compact
+embedded hypersurface of optimal regularity with $D$ locally on one
+side at every regular point and with two-sided area bounds comparable
+to $r^n$ on small balls centered on $\partial D$. Then
+$[E]\subset\{d\ge t_0\}$ whenever
+\[
+ 0<t_0<\min\{\rho,\operatorname{dist}(K_0,D^c)\},
+ \qquad b+Ct_0<c.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $a(s)=\mathcal H^n(E^{(1)}\cap\{d=s\})$, where $E^{(1)}$ denotes
+the points of density one. For almost every $0<s<t<t_0$,
+\[
+ a(t)\le a(s)+P(E;\{s<d<t\})+(b+Ct)|E\cap\{s<d<t\}|.
+\]
+In fact test Lemma~\ref{exhaustion:distance} with a smooth approximation
+of the indicator of $E$ times a piecewise linear cutoff in $d$ for
+$(s,t)$. Nonnegative Lipschitz tests are allowed by approximation.
+Take smooth strict BV approximants between zero and one, with variation
+measures converging weakly to the perimeter measure. Bound their
+gradient contribution by the weighted variation. Pass first to the BV
+limit and then to sharp levels by coarea, $|\nabla d|=1$ almost
+everywhere in the strip, choosing Lebesgue levels carrying no perimeter.
+
+In the second case of the lemma one may take a sequence of such lower
+levels tending to zero with
+$\limsup a(s)\le P(E;\partial D)$. Here are details of the trace step.
+On compact regular patches the averaged inner trace agrees with the
+one-sided BV trace in normal coordinates. The exterior trace is zero,
+so the integral of the inner trace is precisely the perimeter on the
+wall there \cite{Mag12}. For the singular part, cover it by finitely
+many open balls centered there, radii $r_l$ with $\sum_l r_l^n$
+arbitrarily small. In their doubled balls the volume of
+$\{0<d<\epsilon\}$ is $O(\epsilon\sum_l r_l^n)$ for
+$\epsilon\ll\min_l r_l$, by packing disjoint balls of radius
+$\epsilon$ centered on the wall in the tripled balls and using both
+area bounds. Off these balls use a smooth cutoff equal to one there
+and supported away from the singular set, and apply the regular
+trace computation. Coarea gives the asserted sequence by averaging
+over $(0,\epsilon)$. In the first case simply take $a(s)=0$ for
+small $s$.
+
+For a.e.\ $t<t_0$ the perimeter of $F=E\cap\{d>t\}$ is at most
+$P(E;\{d>t\})+a(t)$ by the BV slicing formula. Letting the lower
+levels tend to zero gives
+$P(F)-P(E)\le(b+Ct)|E\setminus F|$. Thus $|E\setminus F|=0$.
+\end{proof}
+
+
+\subsection{The initial minimizer and an ordered scheme}
+
+We use the usual
+perimeter regularity and density results for minimizers with a bounded
+volume term \cite{Fed70,Mag12,Sim83}. The perimeter here is the Riemannian one, which in a smooth chart is the integral of a
+smooth elliptic integrand. If $E$ minimizes $P(F)+\int_F\psi$ with $0\le\psi\le\Lambda$,
+then $P(E)\le P(F)+\Lambda|E\triangle F|$ for every competitor $F$. So in smooth ambient charts these
+are perimeter almost minimizers with error at most a constant times
+the volume of the change. For a Lipschitz volume integrand the regular
+sheets are $C^{2,\alpha}$ by the graph equation, for $0<\alpha<1$.
+If the integrand restricts to a constant on the boundary, they are smooth
+by the same equation. The open representative is the region of density
+one, with boundary the support of perimeter.
+
+For all small $a>0$ take a minimizer $E(a)$ of $\mathcal F_a$ among
+$K_0\subset F\subset U$, by BV compactness. As in
+\cite[Proposition~2.8 and Steps~1--2 of its proof in Appendix~A]{Goel8}, comparison with $U$ separately in each
+$N_\delta(S_j)$ and inward minimality of the walls give
+\[
+ |S_j|\le P(E(a);N_\delta(S_j))
+      \le |S_j|+a|U\cap N_\delta(S_j)|.
+\]
+Changes can be pasted one collar at a time because all competitors
+agree with $U$ outside the half-collars.
+Any $L^1$ accumulation point as $a\downarrow0$ has perimeter
+$P(U)$ and agrees with $U$ off the half-collars. It minimizes
+perimeter there also against competitors supported in the larger
+collars, subject only to inclusion in $U$: the same lower bound
+$P(U)$ applies. The local argument of Lemma~\ref{core:separation}
+with exterior value zero therefore applies near its entire perimeter
+support. By Proposition~\ref{core:package} there is no interior wall in
+these collars. The limiting indicator is constant in $U$ and equals one
+on $K_0$. Hence $|U\setminus E(a)|\to0$.
+
+In fact each compact subset of $U$ is eventually in the essential
+interior, meaning the open complement of the volume support of the
+complement. To see this, for a point of $[U\setminus E(a)]$ in a fixed
+compact subset of $U$ fill a small ball $B_s$ about it. With
+$V(s)=|B_s\setminus E(a)|$ this yields
+$P(E(a);B_s)\le V'(s)+aV(s)$ for almost every small $s$.
+By the isoperimetric inequality applied to $B_s\setminus E(a)$,
+\[
+              C^{-1}V(s)^{n/(n+1)}\le2V'(s)+aV(s).
+\]
+For $a\le1$ decrease the uniform radius so that the last term can
+be absorbed. Integration gives $V(s)\ge C^{-1}s^{n+1}$, a
+contradiction at a fixed small radius. In particular $K_0$ is
+strictly interior. Apply Lemma~\ref{exhaustion:cut} with $D=U$,
+$b=0$ to get $[E(a)]\Subset U$. The wall hypotheses hold by
+Proposition~\ref{core:package}, including the single interior side on
+regular patches, and stationary monotonicity. Thus neither constraint
+is active at the boundary.
+
+Choose one such $a=c_0$ with $c_0|U|<\varepsilon_0$, and set
+$E_0=E(c_0)$. On the regular part, inward minimality at a critical
+boundary implies strong stability: test the second variation with
+nonnegative compactly supported displacements inward, then use smooth
+nonnegative approximations to the absolute value of an arbitrary
+test in $W^{1,2}$. This gives the full quadratic inequality since the
+normal is global there. Also, for any of our inward minimizers with
+positive coefficient and embedded optimal-regularity boundary, every
+open component meets $K_0$. Indeed a component missing $K_0$ may be
+deleted. At regular points its boundary patches belong to just one
+component on the inside. No perimeter is added at the singularities,
+by cutting out a finite covering of the compact singular set by balls
+with arbitrarily small sum of $n$-th powers of radii and using lower
+semicontinuity. This would strictly reduce the volume term. Since
+$K_0$ is connected and strictly interior the region is connected.
+
+Fix $0<c<c_0$ and a step $h>0$. Set $E^{0}=E_0$. Inductively let
+$E^{i+1}$ be the maximal minimizer between $K_0$ and $U$ of
+\begin{equation}\label{exhaustion:step}
+              F\longmapsto P(F)+\int_F
+                \left(c+h^{-1}\operatorname{dist}(x,[E^i])\right)
+                             d\operatorname{vol}_g(x).
+\end{equation}
+The word maximal means largest up to null sets. Indeed minimizers
+of largest volume exist by compactness and dominate all others by
+submodularity of perimeter. For ordered integrands the maximal
+minimizers are ordered in reverse: use intersection for the larger
+integrand and union for the smaller. For the first step, intersection
+with $E^1$ in the initial problem and union with $E_0$ in
+\eqref{exhaustion:step} give $(c_0-c)|E_0\setminus E^1|\le0$,
+since the distance is zero there. It follows inductively that
+$E^i$ increases in $i$, increases in $h$, and decreases in $c$.
+Each step admits the cuts of Lemma~\ref{exhaustion:cut} with coefficient
+$c$, so for fixed $c$ all these sets are uniformly separated from
+$\partial U$.
+
+The terminal union $T_{c,h}=\bigcup_{i\ge0} E^i$ minimizes
+\eqref{exhaustion:step} with the penalty formed from $[T_{c,h}]$:
+indeed this is the closure of the increasing union of the compact
+supports, so the distances converge uniformly, and the assertion
+follows by lower semicontinuity and testing with each fixed competitor.
+It follows that $T_{c,h}$ is inward $\mathcal F_c$ minimizing above
+$K_0$. Both constraints are away from its boundary. For fixed $h$
+the integrand is bounded and Lipschitz, equal to $c$ at every boundary
+point. Thus we have an embedded optimal-regularity boundary of
+constant outward mean curvature $c$, strongly stable by inward
+minimality. Each such terminal region is connected. In particular no
+estimate on second derivatives of the distance penalty is needed.
+
+We record also a uniform bound on one step:
+\begin{equation}\label{exhaustion:advance}
+          [E^{i+1}]\subset
+          \{x:\operatorname{dist}(x,[E^i])\le C_1\sqrt h\}
+          \qquad(0<h<h_0).
+\end{equation}
+For $x\in[E^{i+1}]$ at positive distance $R$ from $[E^i]$,
+delete $B_s(x)$ for $s<\min(R/2,\rho)$, reducing $\rho$ if needed.
+These balls miss the obstacle. With $v(s)=|E^{i+1}\cap B_s(x)|$,
+\[
+ P(E^{i+1};B_s(x))+(R/2h)v(s)\le v'(s)\le C s^n
+\]
+for almost every such $s$. Isoperimetry as above gives
+$v(s)\ge C^{-1}s^{n+1}$. Thus $R\min(R/2,\rho)\le C h$.
+The same deletion without the penalty gives this lower density
+bound at every point of the volume support of any inward minimizer
+on balls disjoint from $K_0$.
+
+
+To pass to the limits $h\downarrow 0$ and $c\downarrow 0$ without forming zero-volume slits that would invalidate avoidance, we apply the prescribed-mean-curvature compactness theory of Bellettini and Wickramasekera \cite[Theorems~1.3 and~1.4]{BW19}. For a sequence of our embedded optimal-regularity boundaries of regions $T_j$ with constant outward mean curvatures $a_j\to a\ge 0$ and bounded areas, the global first variation formula \eqref{exhaustion:variation} in Appendix~\ref{app:limits} equates limiting varifold mass with perimeter when $a>0$ and rules out touching sheets, while at $a=0$ the limit is stationary with optimal regularity and local stability so that Lemma~\ref{core:decompose} applies. Both limiting arguments are proved in full in Appendix~\ref{app:limits}.
+
+\needspace{6\baselineskip}
+\subsection{Exhaustion and the avoidance test}
+
+\begin{proof}[Proof of Theorem~\ref{exhaustion:package}]
+For fixed $c$ let $h\downarrow0$. The terminal regions decrease,
+have uniformly bounded perimeter by comparison with $E_0$, and contain
+$E_0$ with $K_0$ strictly inside. The positive-forcing argument of Appendix~\ref{app:limits}
+identifies their limit $\Omega_c$. It still minimizes
+$\mathcal F_c$ inward above $K_0$, by lower semicontinuity since
+every such competitor is contained in all the terminal regions.
+It is therefore connected and strongly stable. Its perimeter has
+the claimed upper bounds by comparison with $E_0$ in each collar
+separately. The fixed-$c$ separation from $\partial U$ persists.
+The two open representatives satisfy $E_0\subset\Omega_c$ since
+they are essential interiors. Apply Lemma~\ref{exhaustion:cut}
+to $E_0$ in $D=\Omega_c$ with the pair of coefficients $c_0>c$
+to obtain strict separation. The hypotheses follow from the global
+first variation formula, the one-sided boundary and monotonicity.
+
+For $c\downarrow0$ the $\Omega_c$ are nested in the required order.
+Their perimeter supports are in the closed half-collars. The
+zero-forcing argument gives a stationary limit on $N$ whose support
+lies in $\widehat U$. Each connected component meeting an old wall
+coincides with it: contact only on the singular sets is excluded by
+the stationary singular maximum principle \cite{Ilm96}; at regular
+contact use the one-sided maximum principle and connectedness of the
+regular locus, as in Lemma~\ref{core:separation}. More explicitly the
+intersection with the regular part of the old wall is open there by
+\cite{SW89} and closed there by support closure. Once the whole wall
+is contained, the same argument on a common regular patch and
+decomposition, or subtraction of its constant multiplicity as in
+Lemma~\ref{core:separation}, excludes further sheets meeting it.
+Every component disjoint from the walls would be an interior wall
+in the collars, impossible by Proposition~\ref{core:package}.
+Thus boundary supports leave every compact subset of $U$.
+Connectedness of $U$ and inclusion of the fixed inner region give
+exhaustion, by joining points to that region with compact paths and
+using a finite ball cover.
+
+Choose $c$ at a continuity point of $c\mapsto|\Omega_c|$. For
+$c'\downarrow c$ the regions $\Omega_{c'}$ increase to $\Omega_c$
+in volume. The positive-forcing argument, now at this sequence of
+coefficients, gives
+\begin{equation}\label{exhaustion:noslit}
+   K\Subset\Omega_c\quad\Longrightarrow\quad K\subset\Omega_{c'}
+                  \quad\text{for all sufficiently close }c'>c.
+\end{equation}
+Indeed every subsequence has a further subsequence with the asserted
+boundary support convergence. This is where a purely volume-based
+construction would be insufficient.
+
+If $Z$ as in the theorem misses $\overline E_0$, set
+$D=\Omega_c\setminus Z$. The distance estimate holds with $b=c$:
+at feet on $\partial\Omega_c$ use its perimeter varifold, and at feet
+in $\Omega_c$ use the given varifold in a neighborhood contained
+in $\Omega_c$. The constant in Lemma~\ref{exhaustion:distance} is
+independent of the size of that neighborhood. For fixed
+$c<c'<c_0$ choose $\tau>0$ smaller than $\rho$ and
+$\operatorname{dist}(\overline E_0,D^c)$, with $c+C\tau<c'$.
+In the iteration at $c'$ choose $h$ so small that
+$C_1\sqrt h<\tau/2$. If $[E^i]\subset\{d\ge\tau\}$, then
+$[E^{i+1}]\subset\{d\ge\tau/2\}$ by \eqref{exhaustion:advance}.
+The first case of Lemma~\ref{exhaustion:cut} with coefficient $c'$
+restores the distance $\tau$. Starting at $E_0$ we obtain this
+separation at every step, in the terminal region and in $\Omega_{c'}$.
+This contradicts \eqref{exhaustion:noslit} at any point of $Z$.
+Continuity points exist arbitrarily close to zero by monotonicity.
+
+Finally for the conformal assertion use the same planes with weight
+multiplied by $e^{-nf}$ to view a stationary varifold of the conformal
+metric as a $g$-varifold. Testing stationarity with $e^{-nf}X$ and
+using $\operatorname{div}^{e^{2f}g}_T Y=
+\operatorname{div}^g_TY+n\,df(Y)$ gives mean curvature
+$n(\nabla f)^{\perp_T}$ in the rectifiable case and its conditional
+average over planes otherwise. In both cases the asserted bound holds.
+\end{proof}
+
+\section{Realization by finite cylindrical ends}\label{collar:sec}
+
+We keep the finiteness assumption and work in the closed ambient cover $(N,g)$ of Proposition~\ref{core:package}.
+In this section we also call $\Gamma_c$ and its smooth approximations walls; the walls of Section~\ref{core:sec} on the boundary of $U$ are the $S_j$.
+Use the parameters of Theorem~\ref{exhaustion:package}, called admissible below.
+Write $\Omega=\Omega_c$, $\Gamma=\Gamma_c$ when $c$ is fixed.
+The outward unit normal is $\nu$, so that $\operatorname{div}_{\Gamma}\nu=-c$
+on the regular part. All widths in this section use relative mod-$2$ boundaries
+and $p$ denotes a positive integer. Parameter complexes are finite
+cubical complexes. Continuity in volume means continuity for the
+volume of the symmetric difference.
+
+The difficulty with attaching an end to $\Gamma$ is that its singular set
+can have positive dimension. Rounding it can give large curvature of either
+sign. We will control the \emph{mass} of a min-max varifold over the rounded
+region by varying the metric there. A weakly contracting finite end then
+allows a first variation test in the height direction. Only a short piece of
+the end enters the initial limiting varifold. After opening a gap in its
+support we will account for the whole end.
+
+Our main realization theorem for Section~\ref{collar:sec} states that any positive $c\downarrow 0$ limit of the product-end widths $b_p(c)$ defined in Lemma~\ref{collar:products} is realized without mass loss inside the open core.
+
+\begin{theorem}\label{collar:realization}
+Fix $p\ge1$, and let $b_p(c)$ be the limiting widths of Lemma~\ref{collar:products}. If $b_p(c)$ has positive limit $b$ along a sequence of
+admissible parameters tending to zero, then $b$ is the mass of a
+stationary integral $n$-varifold compactly supported in
+$\operatorname{int}\widehat U$. It is locally stable with optimal
+regularity. Every one-sided component occurs with even multiplicity.
+\end{theorem}
+
+\subsection{Regular portions and the product widths}
+
+\begin{lemma}\label{collar:cover}
+For fixed $c$ and small $r>0$, one can cover the singular set of $\Gamma$
+and the points where $|A|>C_c/r$ by $J\le C_c r^{7-n-\alpha}$ ambient
+$r$-balls with $r$-separated centers on $\Gamma$, where $\alpha=1/2$.
+The empty cover is allowed when there are no such points.
+The part of $\Gamma$ in the union of their $20$-fold enlargements has area
+at most $C_c r^{7-\alpha}$.
+\end{lemma}
+
+The proof of Lemma~\ref{collar:cover}, together with the construction of smooth approximating compact domains $P_i$ of $\overline\Omega$ with boundaries $G_i=\partial P_i$ agreeing with $\overline\Omega$ off shrinking neighborhoods of $\operatorname{Sing}\Gamma$ and converging in volume and perimeter, is given in Appendix~\ref{app:collar}.
+
+Let $P_i(T)$ denote $P_i$ with the product $G_i\times[0,T]$ attached
+at height zero. Its continuous metric is $g$ on $P_i$ and
+$ds^2+g|_{G_i}$ on the end. This metric is compared with smooth metrics
+by uniform multiplicative approximation. Relative widths are defined
+analogously to the ambient widths in Appendix~\ref{app:closed}, using flat-continuous sweepouts by relative boundaries without concentration of mass in the
+component of zero. Equivalently one uses the double cover of sets. An equivariant volume-continuous family of finite-perimeter sets, with
+complement as involution and no concentration of the relative perimeters,
+detects the $p$-th power if the class of its parameter cover has nonzero
+$p$-th power \cite[Section 2]{LMN18}, \cite[Lemma D.1 and proof of Proposition 5.2 in Appendix E]{Goel8}.
+Restriction to the $p$-skeleton retains detection. On this $p$-skeleton the parameter cover
+admits an odd map to $S^p$, by extending equivariantly over cells.
+
+\begin{lemma}\label{collar:products}
+The limits
+\[
+ b_p(c,T)=\lim_i\omega_p(P_i(T)),\qquad
+ b_p(c)=\lim_{T\to\infty} b_p(c,T)
+\]
+are independent of these smoothings. The first is nondecreasing in $T$,
+and $0<b_p(c,T)\le b_p(c)\le C_p$ uniformly in admissible $c$.
+\end{lemma}
+
+\begin{proof}
+The lower bound follows by restriction to a fixed ball inside $E_0$,
+and monotonicity by restriction to the shorter domain.
+For an upper bound restrict a lifted ambient sweepout to the core.
+On the end use the negative sets of a polynomial in $s$ of degree at
+most $p$ with coefficient vector the above odd map. At most $p$ slices
+occur, and the mismatch of the two sets along the seam costs at most
+the area of $G_i$. Thus the upper bound uses only the ambient width
+and a bound for the total wall area. The latter is uniform by the
+localized comparison with $E_0$ in Theorem~\ref{exhaustion:package}.
+For these gluings, continuity in volume follows by restriction and
+the nullity of polynomial zero slices. No concentration follows from
+the original family and the fixed finite face areas and uniformly
+nonconcentrating coordinate slices on each fixed domain.
+
+Here is a more local comparison also used below. With the balls of
+Lemma~\ref{collar:cover}, let $B$ be the union after enlarging radii
+to values between $11r$ and $14r$. In the core use $B$, and on the
+end use $(G_i\cap B)\times[0,T]$. For large $i$ one can choose the
+radii so that
+\[
+ \mathcal H^n(G_i\cap B)\le C_c r^{7-\alpha},\qquad
+ \mathcal H^{n-1}(G_i\cap\partial B)\le C_c r^{6-\alpha}.
+\]
+Indeed the area bound holds even on the $15r$-balls by weak convergence
+and monotonicity. Apply coarea on the wall and sum the bounds using
+bounded overlap. For two fine smoothings one may choose the same radii
+by applying this to the sum of their measures. Outside the indicated
+pieces the domains agree for fixed $r$ and all sufficiently large indices.
+
+Transfer a lifted family from either domain to the other by retaining
+it on the common exterior of these pieces. In the core pieces, take
+successive differences of the balls in a fixed order and fill each
+by the polynomial family in one normal coordinate of its ball.
+The internal and external interfaces and the new relative perimeters
+there cost $O_p(Jr^n)$. Over $G_i\cap B$ use the polynomial in $s$.
+Charge the entire changed seam and the vertical interfaces. The total
+added cost is bounded by
+\begin{equation}\label{collar:glue}
+ C_{c,p}\big(r^{7-\alpha}+T r^{6-\alpha}\big).
+\end{equation}
+No connectedness of the overlap is required, since the original parameter
+cover and the complement symmetry are retained. For fixed $T$ this proves
+the Cauchy criterion and independence. The same estimate applies when
+changing a metric only in the indicated region, provided the new metric
+there is bounded above by a fixed multiple of the product construction.
+\end{proof}
+
+
+
+\subsection{Selecting a width with controlled mass}
+
+We recall the conventions of \cite[Appendix D, Lemma D.1]{Goel8}.
+The relative definitions go back to Li and Zhou \cite[Definitions 3.18 and 4.19, Appendix A]{LZ21}
+and the replacement method to Pitts \cite[Theorem 3.11]{Pit81}.
+For a smooth compact connected manifold $P$ with possibly empty boundary,
+the cycles are relative boundaries $[\partial D]$ of finite-perimeter
+sets, with canonical representative $\partial D$ restricted to the open
+interior. Write $\mathbf M$ for relative mass and $\mathcal F$ for
+relative flat distance. Almost minimizing in an open set $A$ means a
+varifold limit, on all of $P$, of canonical representatives of classes
+$\tau_j$ for which there are $\epsilon_j,\delta_j\downarrow0$ with the
+following property. There is no finite deformation starting at $\tau_j$,
+with differences supported in $A$, steps of flat size at most $\delta_j$
+and mass at most $\mathbf M(\tau_j)+\delta_j$, ending with a drop greater
+than $\epsilon_j$. We use the same convention at the boundary.
+
+For the $p$-width put $m=2p+1$. The annular condition requires almost
+minimization in at least one annulus of each admissible list of $5^m$
+concentric annuli with inner and outer radii $0<s_j<r_j$ satisfying
+$s_j>40r_{j+1}$. In the interior require that the closed ball of radius
+$4r_1$ have a positive compact margin in a normal ball about the center.
+On the boundary use the small Fermi annuli of
+\cite[Lemma D.1]{Goel8}. In particular at any fixed center, all sufficiently
+small concentric annuli have the property individually. How small they have to be depends on the center and on the varifold. Otherwise one
+could choose a separated list of failures. The stability version of the
+condition uses nonnegative second variation under ambient fields supported
+in the selected annulus.
+
+\begin{lemma}\label{collar:selection}
+Let $\zeta\ge0$ be smooth on $P$, let $h$ be the metric of $P$ and set $h_t=e^{2t\zeta}h$,
+$w(t)=\omega_p(P,h_t)$. At an interior point of differentiability of $w$
+there is an $h_t$-varifold $V$ of mass $w(t)$, stationary for fields
+tangent to $\partial P$, satisfying the annular condition and
+\[
+ n\int_P\zeta\,d\|V\|_{h_t}\le w'(t).
+\]
+Moreover, with $\nu_{\partial P}$ the exterior unit normal, the outward variation inequality
+\begin{equation}\tag{OV}\label{collar:outward}
+ \delta_{h_t}V(X)\ge0
+ \quad\text{whenever}\quad
+ h_t(X,\nu_{\partial P})\ge0\ \text{on }\partial P
+\end{equation}
+holds for every smooth field $X$ up to the boundary.
+\end{lemma}
+
+The proof of Lemma~\ref{collar:selection} is given in Appendix~\ref{app:collar}.
+
+\begin{lemma}\label{collar:interior}
+In an open interior region, including on a closed manifold,
+stationarity and the annular condition give an integral varifold of
+optimal regularity with the annular stability condition and local
+stability. Under smooth local metric convergence, locally mass-bounded
+limits of stationary integral varifolds of optimal regularity satisfying
+the same annular stability condition have these latter properties as well.
+It suffices that the domains exhaust compact subsets of the region and
+that the annular tests hold there with compact margins.
+\end{lemma}
+
+The proof of Lemma~\ref{collar:interior} is given in Appendix~\ref{app:collar}.
+
+\subsection{The finite end and its short initial part}\label{collar:end}
+
+The rest of this section (together with the parity step in Appendix~\ref{app:collar}) proves Theorem~\ref{collar:realization}. Take limits in the
+following order. At fixed $c,r$ let $i\to\infty$ in the smoothings $P_i$ of Appendix~\ref{app:collar}. Then let $r\downarrow0$ at fixed $c$, and last take $c\downarrow0$
+along the given sequence. We use successive subsequences throughout.
+Constants subscripted by $c$ are allowed to depend also on the fixed
+wall and those subscripted by $p$ on the width index. Constants without
+these subscripts can depend on the fixed ambient geometry and dimension.
+
+To make the warped end look nearly product on $[0,L]$ while still suppressing both tilt on $[0,r]$ and mass escaping down the end, we balance three quantities: $\kappa L\to 0$ keeps the total warping along the end negligible, $rL\to\infty$ (so $r^{-1}(r/L)^{1/2}\to 0$) suppresses the vertical-tilt error on $[0,r]$ (Lemmas~\ref{collar:tilt}--\ref{collar:variation}), and $B_r/(r\kappa)\to 0$ ensures that the outward test \eqref{collar:outward} eliminates all outer mass (Lemma~\ref{collar:loss}), where $B_r = O_{c,p}(L r^{9/2})$ bounds the bad-curvature tube mass. The following exponents satisfy all three requirements simultaneously.
+
+Set
+\[
+ L=r^{-5/4},\qquad \kappa=r^{3/2},\qquad u=a c r,
+ \qquad \kappa L=r^{1/4},
+\]
+where $a>0$ is a sufficiently small fixed number. Use $P_i(L)$ with
+outward height $s$ also defined on a short inner normal strip by negative
+signed distance. Write $\gamma_{i,v}$ for the parallel metric in the
+ambient normal coordinates of $G_i$ at signed height $v$.
+For a smooth function $\theta$ equal to one near zero, zero on $[1,\infty)$
+and taking values in $[0,1]$, set
+\[
+ q_i(s)=\int_0^s\theta(v/\epsilon_i)\,dv,\qquad
+ h_i=ds^2+e^{-2\kappa(s-q_i(s))}\gamma_{i,q_i(s)}
+       \quad (s\ge0).
+\]
+Keep $g$ in the core. These metrics are smooth across $s=0$.
+Choose $\epsilon_i\to0$ within the smooth normal radius at each $i$
+so that $\gamma_{i,v}$ is $o_i(1)$-close to $\gamma_{i,0}$ in tangential
+$C^1$ relative to the base metric for $0\le v\le\epsilon_i$,
+and $\epsilon_i(1+\sup |A_{i,v}|)\to0$ for the parallel second
+fundamental forms in that range. Here $o_i(1)$ always takes $c,r$
+fixed. Write $D_\lambda$ for the union of the balls of
+Lemma~\ref{collar:cover} enlarged to radii $\lambda r$ in $N$, and
+also use their base membership on the end. Off $D_2$ the bases agree
+with regular patches of $\Gamma$ for large $i$. There we may also
+require $|\operatorname{tr} A_{i,v}+c|\le c/4$ and
+$|A_{i,v}|\le C_c/r$. Denote by $A_s$ the shape operator of the
+$s$-slices for the normal $\partial_s$ in $h_i$, so
+\begin{equation}\label{collar:shape}
+ A_s=q_i'(s) A_{i,q_i(s)}-\kappa(1-q_i'(s))\operatorname{Id}.
+\end{equation}
+In particular $A_s=-\kappa\operatorname{Id}$ for $s\ge\epsilon_i$.
+For $s\ge0$ off $D_2$, the horizontal trace is at most
+$-\min(3c/4,n\kappa)$.
+
+Choose an ambient smooth function $\zeta$ equal to one on $D_7$, zero
+off $D_8$, between zero and one, with $|D\zeta|\le C/r$ by bounded
+overlap. Smoothly freeze it in the normal coordinate immediately before
+$s=0$, and continue it constantly along the end, obtaining $\zeta_i$.
+For example in an inner strip of vanishing thickness replace $s$ in
+its argument by a function equal to $s$ toward the core and zero near
+the seam with bounded derivative. Choose the thickness at each $i$
+small enough that the parallel metrics are uniformly comparable there.
+Thus $\zeta_i=1$ on $D_6$ and vanishes off $D_9$,
+$|D\zeta_i|_{h_i}\le C/r$, and $\zeta_i=\zeta$ eventually on each
+compact part of $\Omega$. On the warped end the horizontal gradient grows by at most the factor
+$e^{\kappa L}\le e$ in addition to the comparison of the parallel metrics. Choose $a$ so that
+\begin{equation}\label{collar:smallgradient}
+ n |D(t\zeta_i)|_{h_i}\le c/4\qquad(0\le t\le u).
+\end{equation}
+
+Write $w_i(t)$ for the $p$-width with metric $h_{i,t}=e^{2t\zeta_i}h_i$.
+Monotonicity and metric comparison give a nondecreasing Lipschitz
+function of $t$. By \eqref{collar:glue} on the same domain,
+\[
+ 0\le w_i(u)-w_i(0)\le C_{c,p} L r^{6-\alpha}.
+\]
+Choose a differentiability point $t_i\in(0,u)$ with derivative at most
+twice this upper bound divided by $u$. By Lemma~\ref{collar:selection}
+there is a corresponding $V_i$ with free stationarity, the annular
+condition and the outward inequality \eqref{collar:outward}. We
+retain its full mass, including any mass on the terminal face.
+Use $\mu_i$ for the measure on points and planes of $V_i$ with this
+metric's mass, also writing $\mu_i$ for its weight when the integrand
+does not involve a plane. We have
+\begin{align}
+ \mu_i(D_6)&\le \int\zeta_i\,d\mu_i\le
+ C_{c,p} L r^{5-\alpha}=:B_r,\qquad B_r=O_{c,p}(r^{13/4}),\label{collar:bad}\\
+ \mu_i(P_i(L))&=b_p(c,L)+O_p(\kappa L+u)+o_i(1).\label{collar:mass}
+\end{align}
+The second line compares the metrics pointwise with the length-$L$
+product at fixed $c,r$ before taking the limit in $i$, using
+Lemma~\ref{collar:products}. Thus total mass is bounded by $C_p$
+for the successive limits and its iterated limit is $b$.
+
+For an $n$-plane $T$ let $z=|\operatorname{proj}_T\partial_s|_{h_i}$.
+We take projections and traces with $h_i$ in the following formulas.
+\begin{align}
+ \operatorname{div}^{h_{i,t_i}}_T X
+   &=\operatorname{div}^{h_i}_T X+nX(t_i\zeta_i),\label{collar:div}\\
+ \operatorname{div}^{h_i}_T(F(s)\partial_s)
+   &=F\operatorname{tr} A_s+(F'-F A_s(v,v))z^2,\label{collar:vert}
+\end{align}
+where $v$ is the horizontal unit direction of the horizontal part of a
+normal to $T$, chosen arbitrarily if $z=0$. The conformal term vanishes
+for vertical fields on the end. At each specified level in the interior
+any mass there has $z=0$ almost everywhere. This follows by testing with
+$(s-s_0)\partial_s$ cut off in shrinking strips about the level.
+It also justifies using continuous, piecewise smooth tests with bounded
+one-sided derivatives and matching tangential derivatives across that
+level, by smoothing and dominated convergence at fixed $i$.
+
+\begin{lemma}\label{collar:tilt}
+The short initial interval satisfies
+\[
+ \int_{0<s<r} z^2\,d\mu_i
+ \le C_p(r/L+\kappa r)+o_i(1).
+\]
+\end{lemma}
+\begin{proof}
+Take $F$ zero on the core, $F(s)=s$ for $0\le s\le r$ and linear
+from $r$ to zero on $[r,L]$. The field vanishes on the free face,
+so free stationarity applies, with the endpoint derivative included.
+In \eqref{collar:vert} the integral of the terms involving $A_s$
+on the transition $[0,\epsilon_i]$ is $o_i(1)$ by the choice of
+$\epsilon_i$. Thereafter their absolute integral is at most
+$n\kappa r\,\mu_i(P_i(L))$. The negative part of $F'$ has size
+$r/(L-r)$, including at $s=L$. Thus its contribution is bounded
+in absolute value by $r\,\mu_i(P_i(L))/(L-r)$. Stationarity gives
+the result.
+\end{proof}
+
+Take a smooth $0\le\beta\le1$ equal to one near zero and zero on
+$[1,\infty)$. Define a varifold $W_i$ in $(N,g)$ by keeping $\mu_i$
+on the closed core with its planes, and adding the image of
+$\beta(s/r)\mu_i$ from $s>0$ under
+\[
+ (x,s,T)\longmapsto (x,T_xG_i).
+\]
+Here we transport the given mass, with no projection Jacobian.
+In particular we make no integrality assumption on $W_i$.
+
+\begin{lemma}\label{collar:variation}
+For $Y$ smooth on the ambient manifold,
+\[
+ |\delta_g W_i(Y)|
+ \le C_p c\|Y\|_\infty+
+ \left[C_{c,p}\left(B_r/r+r^{1/8}\right)+o_i(1)\right]\|Y\|_{C^1}.
+\]
+\end{lemma}
+
+\begin{proof}
+First multiply $Y$ by an ambient cutoff zero on $D_2$ and one off
+$D_4$, with derivative bounded by $C/r$, writing $Y_0$ for the result.
+The cost in first variation is at most $C B_r\|Y\|_{C^1}/r$ by
+\eqref{collar:bad}. Use $Y_0$ on the core, extending it to the end by
+\[
+ X(x,s)=\beta(s/r)\big(Y_0^\top(x)+g(Y_0(x),\nu_i(x))\partial_s\big),
+\]
+where the first summand is lifted in product coordinates and $\nu_i$
+is the outward normal at the base. This test has matching tangential
+derivatives at $s=0$. Its pointwise norm is bounded by $C\|Y\|_\infty$.
+Thus \eqref{collar:smallgradient} and \eqref{collar:div} cost
+$C_p c\|Y\|_\infty$ in replacing the conformal trace by that for $h_i$.
+On the core this latter trace is the desired one.
+
+On the end, $|\nabla^{h_i} X|\le C_c r^{-1}\|Y\|_{C^1}$.
+Indeed the splitting at the base costs the base second fundamental
+form, the normal derivative of the slice metric costs $A_s$, and
+the horizontal connection uses the tangential $C^1$ comparison. All
+are controlled on the retained regular portion. The plane projection
+differs from horizontal projection by operator norm $z$. Replacing its
+trace by the horizontal trace thus costs at most
+\[
+ C_{c,p}r^{-1}(r/L+\kappa r)^{1/2}\|Y\|_{C^1}
+       +o_i(1)\|Y\|_{C^1}
+ \le (C_{c,p}r^{1/8}+o_i(1))\|Y\|_{C^1}
+\]
+by Lemma~\ref{collar:tilt}. The horizontal trace is
+\[
+ \beta(s/r)\big(
+ \operatorname{div}_{\gamma_{i,q_i(s)}}Y_0^\top
+       +g(Y_0,\nu_i)\operatorname{tr} A_s\big).
+\]
+The first term inside differs from its value for $\gamma_{i,0}$
+by $o_i(1)\|Y\|_{C^1}$, since the additional scaling is constant on
+each slice. The second differs from $-c\,g(Y_0,\nu_i)$ by at most
+$C(c+\kappa)\|Y\|_\infty$ by \eqref{collar:shape}. In particular the
+coefficient of $c$ here is independent of the wall. This proves the
+estimate by stationarity.
+\end{proof}
+
+
+\subsection{Separating the wall and recovering the full mass}
+
+\begin{lemma}\label{collar:separation}
+Let $W$ be a stationary $n$-varifold in $N$ supported in $\widehat U$,
+integral in $U=\operatorname{int}\widehat U$. Then $I=W\llcorner U$,
+extended by zero, is stationary in $N$ and compactly supported in $U$.
+\end{lemma}
+
+\begin{proof}
+Work in a smooth wall patch with inward distance $v\ge0$.
+To see that wall mass is tangent, test stationarity of $W$ with
+$\chi v\eta(v/\epsilon)\nabla v$ in signed distance coordinates,
+where $\chi$ is a nonnegative patch cutoff and $\eta$ is smooth,
+compactly supported and one near zero. The derivatives are uniformly
+bounded and the trace on the wall is
+$\chi|\operatorname{proj}_T\nabla v|^2$. Dominated convergence
+gives tangency as $\epsilon\downarrow0$.
+Consequently $I$ has vanishing first variation for fields normal along
+the wall. Indeed the omitted tangential planes have zero divergence
+against such fields pointwise, by minimality of the wall.
+
+Write $z=|\operatorname{proj}_T\nabla v|$. On a compact patch
+$|\operatorname{div}_T\nabla v|\le C(v+z^2)$ by smoothness, minimality
+at zero and the normal geodesic equation. For a smooth compactly
+supported patch cutoff $\chi$, test $I$ with
+$\chi^2 e^{-\lambda v}\nabla v$, extending smoothly across the wall.
+The cutoff derivative contributes at most
+$2\chi |D\chi| z e^{-\lambda v}$ for $\chi\ge0$. Absorbing it by
+Young's inequality and multiplying by $\lambda$, for $\lambda$ large we get
+\[
+ \lambda^2\int \chi^2 z^2 e^{-\lambda v}\,dI
+ \le C_\chi \int_{\operatorname{supp}\chi}
+       (1+\lambda v)e^{-\lambda v}\,d\|I\|\longrightarrow0.
+\]
+The limit follows by dominated convergence since $I$ charges no wall.
+Take $\chi=1$ near the support of a test $Y$ and use
+$(1-e^{-\lambda v})Y$, which vanishes on the wall and is therefore
+allowed. The error is bounded by $\|Y\|_\infty$ times the square root
+of the left side times the square root of the patch mass.
+Thus $\delta_g I(Y)=0$ for every such $Y$.
+
+By monotonicity $\|I\|(B_\rho)\le\|W\|(B_\rho)\le C\rho^n$ uniformly
+near the singular wall set. Its zero $(n-1)$-measure permits a finite
+ball cover with arbitrarily small sum of $(n-1)$-st powers of radii.
+Cutting off on these balls costs at most a constant times that sum
+in first variation, proving stationarity everywhere. Now $I$ is
+integral across the wall as it assigns the wall no mass.
+White's strong maximum principle \cite[Theorem 4(2)]{Whi10} excludes
+contact with any smooth wall patch. Indeed the wall summand there
+would have to vanish. Contact confined to the singular set is excluded
+by \cite[Theorem A]{Ilm96} or \cite[Theorem 19.1(a)]{Wic14}, applied to
+$I$ and the stationary wall. This proves the claim.
+\end{proof}
+
+By compactness take successive limits of $W_i$ as specified at the start of
+Section~\ref{collar:end}, obtaining $W$. All these varifolds
+live on the fixed compact ambient Grassmann bundle. By
+Lemma~\ref{collar:variation}, $W$ is stationary and supported in
+$\widehat U$. On compact subsets of $U$, the original metrics are
+eventually exactly $g$ and the added measures are absent, since the walls
+leave every such compact subset. Thus $W$ there is integral, locally
+stable and of optimal regularity by Lemma~\ref{collar:interior},
+using a diagonal sequence on an exhaustion. By
+Lemma~\ref{collar:separation}, $I=W\llcorner U$ has support compactly
+inside $U$. This allows $I=0$ for the moment.
+
+Choose $d_0>0$ so small that the part of $\widehat U$ within distance
+$4d_0$ of $\partial U$ misses both $\operatorname{spt}\|I\|$ and
+$\overline E_0$. In the following, distances to $\partial U$ are ambient.
+The actual supports of $V_i$ miss the core band
+\begin{equation}\label{collar:empty}
+ d_0\le \operatorname{dist}(x,\partial U)\le 3d_0
+\end{equation}
+for all sufficiently late indices in the successive limits.
+Indeed, on the wider closed band of radii $d_0/2,7d_0/2$ in $\widehat U$
+the original metric eventually equals $g$. A support point in
+\eqref{collar:empty} would give a fixed positive lower mass on the
+wider band by interior integrality and monotonicity. A continuous
+cutoff equal to one on this wider band and supported in a slightly
+larger compact band in $U$ has limiting integral zero. Thus for all
+late $c$, for each such $c$ all late $r$, and for each such pair all
+late $i$, the integral is below that lower bound. This order will
+allow us to use the exhaustion theorem at fixed $c$ again.
+
+Restrict $V_i$ to the outside of this gap, namely the portion of core
+at distance less than $2d_0$ from $\partial U$, together with the
+entire end. Call the restriction $Z_i$, writing $\lambda_i$ for its
+measure on points and planes. The base is at distance less than $d_0$
+for the indices considered. A smooth cutoff through the empty band
+chosen nonnegative, equal to one on the outer portion and zero on
+the inner portion, gives free stationarity and \eqref{collar:outward}
+for $Z_i$ by applying both tests to the original fields multiplied
+by the cutoff. In the interior it has the local
+regularity of $V_i$ and inherits annular stability, by multiplying
+each test field by that cutoff.
+
+Fix one such $c,r$ and pass to a subsequence in $i$ with $t_i\to t$.
+On compact subsets of $\Omega_c$ the metrics converge smoothly to
+$e^{2t\zeta}g$. By Lemma~\ref{collar:interior}, any local limit of
+$Z_i$ there is an integral, locally stable stationary varifold of optimal regularity
+for this metric, with support disjoint from $\overline E_0$. Applying
+Theorem~\ref{exhaustion:package} with \eqref{collar:smallgradient}
+shows that this limit is zero. Hence the mass of $Z_i$ tends to zero
+on every compact subset of $\Omega_c$. We still have to exclude mass
+on the seam or arbitrarily far along the end.
+
+\begin{lemma}\label{collar:loss}
+For the restriction above,
+\[
+ \limsup_{i\to\infty}\|Z_i\|(P_i(L))
+ \le C_{c,p}\big(B_r+B_r/(r\kappa)\big)=O_{c,p}(r^{3/4}).
+\]
+\end{lemma}
+\begin{proof}
+Take a base cutoff $\xi$ zero on $D_2$, one off $D_4$, between zero
+and one, with $|D\xi|\le C/r$, and lift it constantly on normals.
+Its base support lies in a fixed compact regular portion at fixed $c,r$.
+Use the vertical field
+\[
+ X=\xi F(s)\partial_s,\qquad
+ F(s)=\exp(-\Lambda_r\min(s,\epsilon_i))\quad(s\ge0).
+\]
+Take $\Lambda_r=C_c/r$ large enough to exceed the shape operator norm on
+that portion in the transition. Choose a fixed inner normal strip of
+width $<r$ over the support, reducing the width so that on this strip
+the horizontal trace is at most $-3c/4$, the full shape norm is at
+most $\Lambda_r$, and the tangential metrics are uniformly comparable with
+the base. This is possible independently of large $i$ by agreement
+on regular compact sets. Continue $F=e^{-\Lambda_r s}$ into the strip, cutting
+it off smoothly in its deeper half. The terms from that last cutoff
+are $o_i(1)$ upon integration, since they are supported in a fixed
+compact subset of $\Omega_c$. We can require $F\le2$ throughout
+the strip and $F\ge1/2$ on the end. At $s=L$ the field is outward
+or zero, so \eqref{collar:outward} gives
+$\delta_{h_{i,t_i}}Z_i(X)\ge0$. The kink at $\epsilon_i$ is
+justified by the interior level argument after \eqref{collar:vert}.
+The field is smooth up to $s=L$.
+
+In the transition and the inner strip $F'=-\Lambda_rF$ absorbs the tilt
+term in \eqref{collar:vert} where no cutoff acts.
+The conformal correction on the inside is at most $c\xi F/4$
+in absolute value. On the end the correction is zero, and past
+the transition the trace without the angular derivative is
+$-\kappa(n-z^2)\xi F$. For $r$ small at fixed $c$, all these
+bounds give a negative term of magnitude at least a fixed positive
+multiple of $\kappa\xi$ on the end and the outer half of the
+inner strip, including the seam. The derivative of $\xi$ costs
+at most $C_c/r$ and occurs only over $D_4$, hence within the part
+where $\zeta_i=1$, even on the inner strip. Its integral is bounded
+by $C_c B_r/r$. In particular the trace estimate holds on the
+terminal face itself, since $n-z^2\ge n-1$ on every plane. Hence
+for a dimensional constant $a_1>0$, writing $Q$ for the union of
+the entire closed end and the outer half of the inner strip,
+\[
+ 0\le\delta_{h_{i,t_i}} Z_i(X)
+ \le -a_1\kappa\int_Q \xi\,d\lambda_i+C_c B_r/r+o_i(1).
+\]
+This proves the estimate, since the uncovered
+mass is either in $D_6$ or tends to zero on a fixed compact subset of
+$\Omega_c$. To see this last assertion, outside $D_6$ the entire
+remaining wall is a compact regular portion, the strip over it has
+fixed positive width, and $P_i$ agrees there with the true domain.
+\end{proof}
+
+Sending $r$ to zero at fixed $c$ eliminates all outer mass. Thus
+$W=I$, with the full limiting mass $b$ by \eqref{collar:mass}.
+In particular a diagonal sequence of the original $V_i$ converges
+in the interior to $I$ with no loss, and with the metric exactly $g$
+on every fixed compact interior domain eventually.
+
+
+Finally, to complete the proof of Theorem~\ref{collar:realization}, a single-ball local replacement on a regular patch together with White's flat-chain convergence theorem \cite[Theorem~1.1]{Whi09} shows that every one-sided component of $I$ occurs with even multiplicity; this verification is given in Appendix~\ref{app:collar}.
+
+\section{Width gaps and the contradiction}\label{spectrum:sec}
+
+Use Proposition~\ref{core:package} and the exhaustion in
+Theorem~\ref{exhaustion:package}. Restrict $c\downarrow0$ throughout
+to values for which the conclusions of that theorem hold.
+Write $A_c$ for the largest area of a connected component of
+$\operatorname{reg}\Gamma_c$. It is important to use the
+\emph{regular} components. We will never have to identify the number
+of components of a smoothing with the number for $\Gamma_c$.
+
+\begin{lemma}\label{spectrum:area}
+There are finitely many regular components for each $c$, and for
+some $a_0>0$ independent of $c$,
+\[
+ a_0\le A_c\le A_0+\varepsilon_0,\qquad
+ |\Gamma_c|\le \sum_{j=1}^q |S_j|+q\varepsilon_0 .
+\]
+\end{lemma}
+\begin{proof}
+As in \cite[Lemma~5.1]{Goel8}, on the collar of $S_j$ replace $\Omega_c$
+by $E_0$, leaving the rest unchanged. The interfaces can be placed
+inside the region where both phases are full since
+$K_0\Subset E_0\Subset\Omega_c$. The competitor is an allowed
+subset for the inward $\mathcal F_c$ inequality. Its volume does not exceed
+that of $\Omega_c$. Thus the collar area is at most the corresponding
+area of $\partial E_0$, bounded by $|S_j|+\varepsilon_0$. A collar
+has area at least $|S_j|$ by the inward minimality of $S_j$ applied
+to the chamber with only this collar replaced by $\Omega_c$.
+The collars are disjoint, and all of $\Gamma_c$ lies in their union.
+Each regular component separately has first variation given by its
+mean curvature vector, of norm $c$, without any singular contribution.
+Indeed the cutoff proof in Lemma~\ref{core:decompose} uses here the
+upper area ratio bound on the entire wall by bounded-mean-curvature
+monotonicity. Now apply the lower bound from the same monotonicity
+formula to each component at one regular point, in a fixed ambient
+ball, using $c\le c_0$. This gives a uniform positive lower area
+and proves finiteness.
+\end{proof}
+
+Use the notation $b_p(c,T)$ and $b_p(c)$ of
+Lemma~\ref{collar:products} for the limiting relative product
+widths at length $T$ and at infinite length. Set $b_0(c)=0$.
+
+\begin{proposition}\label{spectrum:bounds}
+There is a constant $C$ independent of $p,c$ such that
+\[
+ b_{p+1}(c)-b_p(c)\ge A_c\quad(p\ge0),\qquad
+ b_p(c)\le p A_c+C p^{1/(n+1)}\quad(p\ge1).
+\]
+\end{proposition}
+\begin{proof}
+We use the product sweep and the disjoint-domain argument of
+\cite[proof of Proposition~5.2, Appendix~E]{Goel8}, with a separation
+of height ranges away from
+the singular locus. Denote a smooth connected approximation of
+$\Omega_c$ by $P_i$, its boundary by $G_i$ and the domain
+with its product end of length $T$ by $P_i(T)$. Work with the
+continuous joined product metric as in Lemma~\ref{collar:products}.
+All sweepout estimates for such metrics follow by uniform smooth
+approximation on the fixed compact domain, since a bilipschitz factor
+$1+\eta$ changes $n$-mass by at most $(1+\eta)^n$ in either direction.
+
+\smallskip
+\noindent\emph{Upper estimate.}
+Take a mod-two $p$-sweepout of the fixed closed ambient cover $N$
+of maximum mass $\le C_N p^{1/(n+1)}$ by \cite[Theorem~5.1]{MN17}, see also \cite[Theorem~2.8]{LMN18}.
+Restrict to the $p$-skeleton, which preserves detection by the
+relative cohomology sequence, and choose a connected component
+still detecting the class. On the induced double cover of the
+parameter complex, lift to a volume-continuous family of sets
+interchanged with their complements by the deck transformation,
+as in \cite[Appendices~D and E, Lemma~D.1 and Proposition~5.2]{Goel8}.
+Choose an equivariant map
+of this cover to the antipodal $S^p$, by extending over cells
+in pairs using $(p-1)$-connectivity. For $v\in S^p$ put
+$P_v(s)=\sum_{j=0}^p v_j s^j$. Restrict the ambient family of sets to
+the smooth core. On each of several pieces of the base of its product
+end we will use $\{P_v(s+\tau)<0\}$ at height $s$, assigning shifts
+$\tau$ so that the shifted intervals $[0,T]+\tau$ are disjoint.
+
+Fix $c,p,T$ first. Cover $\operatorname{sing}\Gamma_c$ by a finite
+union $G$ of small open balls with
+\begin{equation}\label{spectrum:small}
+ |\Gamma_c\cap\overline G|<\eta,\qquad
+ \mathcal H^{n-1}(\operatorname{reg}\Gamma_c\cap\partial G)<\eta .
+\end{equation}
+Indeed take a finite cover by balls with arbitrarily small sum of
+$(n-1)$st powers of radii, enlarge each by a factor between one and
+two, and use the local upper area bound and coarea. Choose the radii
+transverse on the smooth part and its successive smooth intersections.
+The exposed interfaces are compactly away from the singular set,
+so that the smoothings agree there and on the complement of $G$
+for large $i$. Perimeter convergence gives
+$|G_i\cap G|\le 2\eta$ for such $i$.
+
+Give the part outside $G$ belonging to each original regular
+component its own shift, even if this part is disconnected.
+Give all of $G_i\cap G$ one more shift. There are at most $p$
+roots in the disjoint height ranges. Thus the sum of the areas of the
+horizontal slices is at most $p A_c+2p\eta$. Vertical interfaces
+cost at most $T\eta$ by \eqref{spectrum:small}. The seam at height
+zero costs at most $|G_i|$. There is no cost on the free end.
+The joined sets depend continuously in volume on the lifted parameter,
+since a nonzero polynomial has zero set of length zero.
+The associated relative boundary family has no mass concentration:
+for fixed $i,G,T$ the interfaces and seam are fixed finite
+non-atomic area measures, the slices are bounded in number in
+smooth compact products, and core mass is dominated by the ambient
+family in fixed smooth charts. Equivariance identifies the induced
+double cover with the original one, since over each parameter the
+two complementary fillings are distinct and exhaust the fiber on
+the connected joined domain. This proves detection.
+Pass first to the smoothing limit, then to $\eta\downarrow0$ for
+fixed $T$. The uniform total area estimate of
+Lemma~\ref{spectrum:area} absorbs the seam into the sublinear error.
+Finally take the supremum over $T$.
+
+\smallskip
+\noindent\emph{Lower estimate.}
+Fix a compact connected smooth subdomain $D'$ of a regular component
+of $\Gamma_c$, allowing a whole closed component. For large $i$ it
+is unchanged in $G_i$. For $T,T'>0$ take two disjoint regions
+inside $P_i(T+2+T')$, namely the shorter domain $P_i(T)$ and
+$R=D'\times[T+1,T+1+T']$. Let $J(D',T')$ denote the infimum of
+relative perimeters of half-volume sets in this latter product.
+Then for $p\ge1$,
+\begin{equation}\label{spectrum:ls}
+ \omega_{p+1}(P_i(T+2+T'))\ge \omega_p(P_i(T))+J(D',T').
+\end{equation}
+For $p=0$ use the same estimate with the first summand zero.
+
+Here are details of the cohomology argument, which avoid any
+smooth-boundary issue at the corners of $R$. As in
+\cite[Corollary~2.13 and Lemma~2.15]{LMN18}, use a mass-continuous
+$(p+1)$-sweepout arbitrarily close to the width. On the parameter
+complex write $\lambda_X$ for the induced degree-one class.
+The masses of canonical representatives restricted to each open
+interior vary continuously, since their differences in mass norm are
+bounded by the relative mass norm of the differences on the full
+domain. On the open set where the first mass is $<\omega_p(P_i(T))$,
+$\lambda_X^p$ vanishes. Otherwise it would be nonzero on a finite
+subcomplex of a subdivision in that open set, by evaluating on a
+finite cycle and taking a sufficiently fine subdivision. Restrict
+lifted sets to the shorter domain on that subcomplex. Since we restrict the sets and not their boundary currents, the relative class is defined whatever the mass on the new boundary. This gives
+a relative $p$-sweepout below its width, since restriction preserves
+volume continuity and equivariance and its interior mass is exactly
+the restricted mass. There is no concentration by domination in the
+fixed domain. On the open set where the second mass is $<J(D',T')$,
+the induced double cover is trivial: choose the unique lift occupying
+less than half the volume of $R$. This is continuous by continuity in
+volume on local lifts. Thus $\lambda_X$ vanishes there. If the two
+open sets covered the complex, the relative cup product would give
+$\lambda_X^{p+1}=0$. For $p=0$ only the second open set is needed.
+This proves \eqref{spectrum:ls} by additivity on disjoint interiors
+and passage to the infimum.
+
+The slicing argument of \cite[proof of Lemma~4.6, Appendix~E]{Goel8} gives
+$J(D',T')\to|D'|$ even with boundary. Indeed the middle cross
+section gives the upper bound. For half-volume sets of bounded
+relative perimeter the cross-sectional volumes have total variation
+bounded by that perimeter by testing with vertical fields (approximate
+one by cutoffs in the base interior). The integral of the relative
+perimeters of the sections inside $D'$ is also bounded by slicing.
+For any $0<\eta<|D'|/2$ the lengths of the sets of heights having
+sectional volume in $[\eta,|D'|-\eta]$ are bounded independently of
+$T'$ by the relative isoperimetric inequality on the fixed connected
+$D'$. The half-volume condition then forces both smaller and larger
+sections for large $T'$. Their variation costs at least
+$|D'|-2\eta$. Let $\eta$ decrease to zero.
+
+Pass to the smoothing limit in \eqref{spectrum:ls} at fixed lengths,
+then let $T'$ and $T$ tend to infinity. Exhaust the largest connected
+regular component from within by connected smooth compact subdomains,
+using finite interior covers and connecting arcs as for $K_0$.
+This gives the claimed gap.
+\end{proof}
+
+\subsection{End of the proof}
+
+Pass along the admissible $c\downarrow0$ to a common subsequence on
+which $A_c\to A_*$ and $b_p(c)\to w_p$ for all integers $p\ge1$.
+By Lemma~\ref{spectrum:area} and Proposition~\ref{spectrum:bounds},
+\[
+ 0<a_0\le A_*\le A_0+\varepsilon_0,\qquad
+ w_1\ge A_*,\quad w_{p+1}-w_p\ge A_*,\quad
+ w_p\le pA_*+C p^{1/(n+1)}.
+\]
+Theorem~\ref{collar:realization} and Lemma~\ref{core:decompose}
+realize each $w_p$ by a positive integral combination of disjoint
+interior walls. By Proposition~\ref{core:package} there can be only
+one, so the list is nonempty, and by even multiplicity on one-sided
+components
+\[
+ u_p=w_p/A_*\ \in\ \bigcup_{i=1}^R \alpha_i\mathbb N_{>0},
+ \qquad \alpha_i=d_i|\Sigma_i|/A_*>1 .
+\]
+These numbers have spacing at least one and $u_p/p\to1$,
+contradicting Song's counting lemma \cite[Lemma~14]{Son23}.
+
+For completeness, the contradiction also follows directly by
+recurrence. Choose $\eta>0$ with $\min_i\alpha_i>1+4\eta$.
+The times $t$ within $\eta$ of all the lattices
+$\alpha_i\mathbb Z$ have bounded gaps: the closure of the diagonal
+flow in the product of the circles of lengths $\alpha_i$ is compact
+and can be covered by finitely many translates of the open
+$\eta$-box about zero by points of that flow.
+Subtract one of those finitely many times from any given time.
+At each return the interval $(t+\eta,t+1+3\eta)$ contains no
+point of any lattice. For a constant $\theta_*>0$ one can thus place at least $\theta_*\ell_p$ disjoint
+such intervals inside $[u_1,u_p]$ when $\ell_p=u_p-u_1$ is large,
+by taking returns in successive sufficiently separated blocks of
+fixed length. A gap containing $j\ge1$ of these intervals has
+length at least $j(1+2\eta)\ge1+2j\eta$. Summing the gaps gives
+$\ell_p\ge p-1+2\eta\theta_*\ell_p$, impossible as $p$ tends to infinity, since $\ell_p/p\to1$.
+This proves infinitude and hence the asserted conclusion.
+
+\section{Discussion}\label{discussion:sec}
+
+Theorem~\ref{main} proves the optimal-regularity form of Yau's infinitude conjecture for every smooth Riemannian metric on every nonempty closed manifold of ambient dimension $D\ge9$. Combined with Song's theorem in dimensions $3\le D\le 7$ \cite{Son23} and our earlier theorem in dimension $8$ \cite{Goel8}, every nonempty closed smooth Riemannian manifold of dimension $D\ge3$ admits infinitely many distinct connected closed minimal hypersurfaces of optimal regularity.
+
+Our compactness and local regularity steps in Sections~\ref{exhaustion:sec} and~\ref{collar:sec} rely in an essential way on the prescribed-mean-curvature theory of Bellettini and Wickramasekera \cite{BW19}. Independently, because Theorem~\ref{main} argues by contradiction under the finiteness assumption and counts distinct supports, the proof stops as soon as the collection of walls is infinite; it yields neither everywhere smoothness, nor multiplicity-one realizations of the ambient volume spectrum, nor unbounded areas. These limitations lead directly to the following open problems.
+
+\subsection*{Open questions}
+
+Li and Wang \cite{LW25} proved generic smoothness for minimal hypersurfaces in dimension $8$, and Chodosh, Mantoulidis, and Schulze \cite{CMS23}, together with Wang \cite{CMSW25}, established generic regularity for area-minimizing hypersurfaces in dimensions $9$ through $11$. Combined with the generic construction of a smooth first-width minimal hypersurface under positive Ricci curvature in dimensions $9$ through $11$ \cite{CGST26}, these results motivate the following conjecture.
+
+\begin{conjecture}\label{conj:generic-smooth}
+For a $C^\infty$-generic Riemannian metric on a nonempty closed manifold $M^D$ of dimension $D\in\{9,10,11\}$, there exist infinitely many distinct connected closed smoothly embedded minimal hypersurfaces.
+\end{conjecture}
+
+When the metric is arbitrary rather than generic, removing singularities without perturbing the metric is far more delicate, already in dimension $8$ \cite[Open Question~6.3]{Goel8} and especially from dimension $9$ on, where stable cylindrical tangent cones such as $\mathbb{R}^{D-8}\times C^7$ obstruct isolated-point smoothing arguments.
+
+\begin{openquestion}\label{oq:arbitrary-smooth}
+Does every nonempty closed smooth Riemannian manifold $(M^D,g)$ of dimension $D\ge9$ contain infinitely many distinct connected closed everywhere smooth embedded minimal hypersurfaces, or does there exist a nonempty closed smooth Riemannian manifold of dimension $D\ge9$ (already for $D=9$) on which all but finitely many distinct connected closed embedded minimal hypersurfaces of optimal regularity have nonempty singular sets?
+\end{openquestion}
+
+Because the proof of Theorem~\ref{main} terminates as soon as infinitely many walls exist, it does not rule out the possibility that all such minimal hypersurfaces have uniformly bounded area. Nevertheless, the Weyl law for the volume spectrum suggests that areas should in fact be unbounded.
+
+\begin{conjecture}\label{conj:unbounded-area}
+Every nonempty closed smooth Riemannian manifold $(M^D,g)$ of dimension $D\ge9$ contains a sequence of distinct connected closed minimal hypersurfaces of optimal regularity, each with locally stable regular part, whose $(D-1)$-dimensional areas tend to infinity.
+\end{conjecture}
+
+Finally, in dimensions $3\le D\le 7$, Zhou's proof of the Multiplicity One Conjecture \cite{Zho20} pairs with the Morse index bounds of Marques and Neves to produce, for $C^\infty$-generic metrics, realizations of every ambient $p$-width $\omega_p(M,g)$ by finite disjoint unions of multiplicity-one components with total Morse index at most $p$. In contrast, our Theorem~\ref{collar:realization} realizes only the limiting cylindrical-end core widths under the contradiction assumption of finitely many walls, allowing higher integer multiplicities (necessarily even on one-sided walls) and giving only local stability. For non-generic metrics, higher multiplicity can occur even in low dimensions, so the natural high-dimensional question concerns generic metrics.
+
+\begin{openquestion}\label{oq:mult-one-index}
+For a $C^\infty$-generic Riemannian metric $g$ on a nonempty closed manifold $M^D$ of dimension $D\ge9$, does every ambient min-max $p$-width $\omega_p(M,g)$ admit a realization by a finite disjoint union of multiplicity-one stationary integral hypersurfaces of optimal regularity whose regular parts have total Morse index at most $p$?
+\end{openquestion}
+
+\appendix
+
+\section{Proof of the closed alternative}\label{app:closed}
+
+We detail why the chamber has a boundary. This is the closed
+Lusternik--Schnirelmann argument of \cite[\S6]{MN17} in the form
+used in \cite[proof of Proposition~2.6, Steps~1--2]{Goel8}.
+We give the high-dimensional regularity
+inputs explicitly.
+
+Suppose $U$ has no boundary. Then it is the original closed manifold,
+and any two walls intersect. A \emph{$p$-sweepout} is a flat-continuous family of mod-two boundaries, parametrized by a finite cubical complex, without
+concentration of mass on which the $p$-th power of the fundamental degree-one class of the space of boundaries pulls back to a
+nonzero class. The $p$-width $\omega_p(M)$ is the infimum, over all $p$-sweepouts, of the supremum of the mass in the family. We recall the selection statement used here.
+For complexes contained in subdivisions of the $m$-cube, a
+pulled-tight minimizing sequence of discrete families with vanishing
+mass fineness has a critical varifold that is almost minimizing in
+one of every $5^m$ concentric separated sufficiently small annuli,
+using the general clause of \cite[Lemma~D.1, Step~3]{Goel8}. We use this
+clause with cellwise mass oscillation of the continuous extensions
+tending to zero, in the full sweepout class of the required degree.
+That class is closed under flat homotopies through families with
+no mass concentration by invariance of the pullback class.
+It allows arbitrary ratios of outer to inner radius, with inner radius
+of each annulus greater than forty times the next outer radius.
+It therefore gives almost minimality in all sufficiently small annuli
+about each point, since otherwise one can select a forbidden tuple.
+The closed interior case of Lemma~\ref{collar:interior} gives
+integrality, optimal regularity and local stability. The interior
+argument there concerns only annular almost minimality on a smooth
+ambient open set and is independent of the choice of core.
+This is the use of arbitrary annular aspect ratios in the
+selection argument of \cite{Goel8,Li23}.
+
+In particular every $\omega_p(M)$ is attained by a positive integer
+multiple of a single wall by Lemma~\ref{core:decompose} and the
+intersection property. We explain the sequence choices, also for
+the strict inequality below. By \cite[Proposition~3.2]{Li23}
+we may take parameter complexes in dimension $2p+1$. Use the
+pull-tight, discretization and extension in the proof of
+\cite[Lemma~D.1, part (d) and Step~2]{Goel8}, with empty boundary,
+to obtain mass-fine
+discrete families and continuous extensions still detecting the
+$p$th power of the fundamental degree-one class $\lambda$ of the
+boundary cycle space. Their maximum masses tend to $\omega_p(M)$,
+all critical vertex limits are stationary, and the extensions have
+vanishing cellwise mass oscillation relative to the vertices.
+In particular the varifold limits at critical mass are unchanged:
+the difference in mass norm controls the difference of associated
+varifolds tested against bounded functions for these mod-two chains.
+
+Suppose $\omega_p(M)=\omega_{p+1}(M)=w$. The set $\mathcal T$ of
+mod-two boundary cycles, including zero, supported on a single wall
+of area at most $w$ is finite by constancy on the connected regular
+part and zero area of the singular set. Include zero also if there are
+no such walls. Take a flat $\epsilon$-neighborhood of $\mathcal T$
+on which $\lambda$ vanishes. For orientable manifolds this is the small-loop result
+\cite[Corollary~3.6]{MN17}. The following argument, which uses only the small filling estimate in
+\cite[Lemma~D.1, part (b)]{Goel8}, needs no orientation. Choose pairwise disjoint flat neighborhoods of
+the finitely many cycles in $\mathcal T$, and fix a filling of the center of each neighborhood. For a
+nearby cycle, add modulo two the smaller-volume filling of its difference from the center. By the small
+filling estimate the latter filling has volume less than one quarter of the ambient volume. Two such
+choices differ by less than half the ambient volume, so their symmetric difference is again the smaller
+filling and tends to zero in volume as the cycles approach each other. This defines a continuous section
+of the parameter double cover over each neighborhood. Thus $\lambda$ vanishes on the union. Start with the preceding sequence for $p+1$,
+with extensions $\Psi_i$ on complexes $X_i$ of ambient cubical
+dimension $2p+3$. Let $Y_i$ be the union of the closed cells having
+some vertex at flat distance at least $\epsilon/2$ from $\mathcal T$,
+including all their faces. On $Y_i$ the images have distance at least
+$\epsilon/3$ for large $i$. The union of the other closed cells and
+their faces maps into the $\epsilon$-neighborhood. The relative cup
+product for the two subcomplexes shows that
+$(\Psi_i^*\lambda)^p|_{Y_i}\ne0$, since otherwise
+$(\Psi_i^*\lambda)^{p+1}=0$ on $X_i$.
+
+The restrictions to $Y_i$ thus minimize for $\omega_p(M)$, have the
+same fineness and extension control, and all their critical limits
+remain stationary. The general selection clause above, applied on $Y_i$ with cubical dimension $2p+3$, gives a critical
+vertex limit $m|\Sigma|$ of mass $w$ on one wall. The same vertices
+have a flat convergent subsequence by compactness. Its limit is a
+boundary cycle supported on $\Sigma$ by lower semicontinuity on open
+sets, contradicting the distance bound. Thus the widths strictly
+increase. Only $O(1+L)$ different multiples of our finite list of
+areas are at most $L$, contradicting the upper bound
+$\omega_p(M)\le C p^{1/(n+1)}$ of \cite[Theorem~5.1]{MN17}, see also \cite[Theorem~2.8]{LMN18}.
+This excludes the closed alternative.
+
+
+
+\section{Compactness limits at positive and zero forcing}\label{app:limits}
+
+We spell out the compactness issue because a slit of zero volume
+would invalidate avoidance. Consider a sequence of our embedded
+optimal-regularity boundaries of regions $T_j$, uniformly separated
+from $K_0$, enclosing $E_0$, inward minimizing above $K_0$, with
+constant outward mean curvatures $a_j>0$ tending to $a\ge0$.
+Suppose their areas are bounded and the phases converge in $L^1$ to
+$T$. We require only the inward comparisons with coefficient $a_j$.
+Work in the fixed ambient manifold $N$.
+
+We apply \cite[Theorems 1.3 and 1.4]{BW19} with prescribing functions
+$a_j$, using index zero. Indeed the global first variation formula
+\begin{equation}\label{exhaustion:variation}
+ \delta |\partial^*T_j|(X)=-a_j\int_{T_j}\operatorname{div}_g X
+\end{equation}
+follows from the regular formula by cutting off the singular set,
+using finite covers with arbitrarily small sum of $(n-1)$-st powers
+of radii and upper area growth. For terminal regions at fixed step
+this formula also follows directly from minimality with the penalty.
+The structural assumptions are automatic for embedded boundaries
+whose singular set has dimension at most $n-7$: a classical junction
+has an $(n-1)$-dimensional edge, and a tangential double graph with
+distinct sheets off its coincidence set cannot occur in the
+quasiminimizers (a planar blowup of a minimizing boundary has density
+one). In subsequent applications the absence of tangential double
+graphs is proved below. On orientable open sets in the regular locus
+the inclusion with its boundary orientation gives the proper
+immersion required in hypothesis (b*) there, working in the open complement of the
+singular set. Inward comparison gives scalar stability on this entire
+locus by the absolute-value argument above, in particular index zero
+relative to ambient functions. The constants converge in
+$C^{1,\alpha}$ and the mass bound is uniform. Thus a subsequence
+converges as varifolds to an integral varifold $V$ with the regularity
+and index conclusions of those theorems. Supports converge in
+Hausdorff distance when nonempty, by monotonicity with uniformly
+bounded mean curvature.
+
+When $a>0$, the generalized mean curvature of $V$ has magnitude $a$
+almost everywhere: away from a set of zero weight the support is
+locally a single smooth disk, with locally constant multiplicity,
+and the two-graph contact locus has zero $n$-measure.
+Pass to the limit in \eqref{exhaustion:variation}. Equating the
+total variations of the resulting vector measures gives
+\[
+                         a\|V\|=a|D\mathbf1_T|.
+\]
+Hence precisely the reduced boundary remains, with multiplicity one
+and the outward curvature sign. To exclude contact of two $C^2$ sheets
+write them as ordered graphs over the common tangent plane in normal
+coordinates. Above both and below both the phases are constant in
+a small cylinder and agree with one another, since the two intervening
+smooth crossings each switch phase. If the region is between the graphs,
+its volume in a ball of radius $s$ at the contact is $O(s^{n+2})$,
+contrary to the uniform lower volume bound following
+\eqref{exhaustion:advance}, which passes to the limit at support
+points. If the complement is between the graphs, the mean curvature
+vector of the lower sheet points upward and that of the upper sheet
+downward, both of magnitude $a$. By continuity at contact the
+Laplacian of the upper height minus the lower there is $-2a$,
+contrary to its nonnegative minimum. This is the sign comparison
+in \cite[Proposition 3.2]{BW19}.
+
+Use the essential interior of $T$ as its open representative. Its
+boundary is exactly the support of perimeter: off that support the
+indicator is locally constant, and on it both phases have positive
+volume in every ball. Every such support point is approached by
+regular points with an open region on either side, so the closure of
+the representative is $[T]$ and its volume agrees with $|T|$.
+Here we used that the perimeter support has zero ambient volume.
+The regular sheets are smooth by the equation. This argument also
+shows that every compact subset of this open representative is
+eventually in the essential interiors of $T_j$, by support convergence,
+constancy in small balls and $L^1$ convergence.
+
+When $a=0$ we make no claim equating mass with perimeter.
+There are no touching sheets by the minimal hypersurface maximum
+principle. The index conclusion in \cite[Theorem 1.4]{BW19} gives
+local stability. Indeed, in a coordinate ball with the exceptional
+set deleted the regular sheets are two-sided by the disk parity
+argument in Section~\ref{core:sec}. Each smooth scalar test compactly
+supported on this regular part extends to an ambient function by a
+tubular neighborhood and cutoff. Applying the index-zero inequality
+on the copies of the sheet gives the scalar stability inequality
+there. This argument is local in orientable charts even for
+nonorientable $N$. Thus the limit is stationary with
+optimal regularity. In particular Lemma~\ref{core:decompose} applies.
+
+
+
+\section{Technical proofs for the warped-end realization}\label{app:collar}
+
+\subsection{Covering lemma and smooth approximations}
+
+\begin{proof}[Proof of Lemma~\ref{collar:cover}]
+The quantitative regularity-scale argument for prescribed mean curvature
+is due to Aiex, McCurdy and Minter \cite[Corollary 3.4, Theorems 4.1 and 4.4]{AMM26},
+and it builds on the work of Naber and Valtorta \cite{NV20}. These stronger results are background.
+We prove the weaker covering estimate needed here, and state what it uses about the wall. The input is a two-sided, strongly stable CMC boundary on its
+regular part, with multiplicity one, bounded generalized mean curvature,
+no touching sheets and singular dimension at most $n-7$.
+
+We detail the compactness observation used in the covering argument.
+In balls centered on this fixed wall, dilate by factors tending to infinity.
+After taking a subsequence the rescaled walls converge locally to a stationary
+integral varifold in Euclidean $(n+1)$-space. Indeed the area ratios are
+bounded by monotonicity. In a fixed isometric embedding of $N$ the rescaled
+ambient second fundamental form and the prescribed curvature both tend
+to zero, so Allard compactness applies in the embedding and the limit lies
+in the limiting tangent space. This gives the same limit in normal coordinates.
+Ambient stability passes to the limit. For a compactly supported ambient
+flow the volume term in the second variation in rescaled coordinates is
+$O(cR)$ at original scale $R$, on each fixed test domain. Stability for
+fields meeting the singular set follows by cutting out finitely many balls
+of radii $\rho_j$ about it with $\sum_j \rho_j^{n-2}$ arbitrarily small.
+Indeed the area bound in doubled balls is $C\rho_j^n$, and one may take
+the minimum of the individual cutoffs, or a smooth approximation, so the
+integral of the squared gradient is bounded by $C\sum_j\rho_j^{n-2}$.
+Equivalently use the scalar stability inequality and this cutoff on the
+normal speed. The volume and first variation formulas pass by the same
+cutoff. The area second variation of the flow is continuous under smooth
+convergence of the metric and varifold convergence on its support.
+
+Here and below we use the following local form of
+\cite[Theorem 1.3(i), Remarks 1.16 and 1.23, Definition 6.2 and Theorem 6.1]{BW19} with prescribing
+function zero. For a stationary integral hypersurface varifold without
+classical singularities, stability under compactly supported ambient
+fields in a ball gives optimal regularity there. In fact the touching
+condition on the nonzero set of the prescribing function is void.
+In the orientability and stability tests it suffices to consider a
+coordinate ball or cylinder with a relatively closed set of dimension
+at most $n-7$ deleted, on which the varifold is generalized regular.
+Ordered smooth minimal sheets in contact coincide by the maximum principle.
+The remaining regular hypersurface is two-sided in this punctured test
+domain. Otherwise a normal reversing loop gives a loop crossing it once.
+A spanning disk in the original ball or cylinder can be perturbed relative
+to its boundary to miss the deleted set (its dimension plus two is less
+than $n+1$), then made transverse, contradicting parity. For the first
+perturbation use translations cut off near the boundary of the disk,
+as in \cite[Lemma A.1]{Goel8}. Constancy gives a fixed integer number of
+copies on each component. Testing with scalar functions times a unit
+normal, extended on compact regular patches, gives index zero for the
+oriented immersion consisting of these copies. This verifies the local
+tests, including when the regular part of the original varifold was not
+known a priori to be orientable.
+
+For the blow-ups just considered, a classical junction in the limit
+(a classical singularity in the sense of \cite[Definition 1.5]{BW19}) would
+give a further tangent cone supported on three or more distinct half-planes
+along a common $(n-1)$-plane \cite[Section 3, Remark (3)]{Wic14}. Indeed two half-planes alone would have to be opposite by
+stationarity, while at a junction at least one pair of sheets meets transversely.
+This contradicts the minimum distance theorem \cite[Theorem 6.3]{BW19}.
+To be explicit, take a diagonal sequence at this tangent scale with
+centers on the approximating walls, their offsets from the junction
+being little-oh of the scale. Convergence of supports on compact subsets
+follows from monotonicity, and mass ratios converge at continuity radii
+of the cone. In the original normal charts the physical scales tend to
+zero. The hypotheses of \cite[Definition 6.2]{BW19} hold with uniform
+constants on small normalized balls by the coordinate reduction of
+\cite[Sections 3, 5 and 6]{BW19}. The smooth ambient geometry is fixed,
+the scaled forcing is constant $cR$, the area ratios are bounded, the
+wall is embedded off its exceptional set, and the oriented stability
+tests there follow from strong stability. The same hypotheses apply
+after recentering and shrinking these charts. Thus the small-scale
+distance and mass tests of the minimum distance theorem would hold
+with distance tending to zero, a contradiction.
+The preceding local regularity argument now gives singular dimension
+at most $n-7$ for the limit. Convergence has locally bounded scaled
+curvature off its singular set. Indeed, near each regular limit point
+choose a small ball close to the tangent plane with its integer multiplicity
+in the two mass tests and the height test of \cite[Theorem 6.2]{BW19}.
+One can take the test scale a sufficiently small fixed fraction of the
+ball radius and then make the ball small. The bounds persist on the
+approximants, with the scaled curvature \emph{prescription} tending
+to zero. The ordered graphs furnished there have uniform $C^{1,\beta}$
+bounds on a smaller ball, and the CMC equation on each smooth sheet gives
+interior $C^2$ bounds by elliptic estimates. See also
+\cite[Theorem 5.1, Remarks 5.2--5.5 and Theorem 6.4]{BW19}.
+
+Put $d=n-7+\alpha$. For some $b>0$, $M<\infty$ and all small $R$,
+the singular points and the points with $|A|>M/R$ in any wall-centered
+$R$-ball can be covered by balls of radii $\theta_j R$ centered on the
+wall, with $b\le\theta_j\le1/4$ and $\sum_j\theta_j^d\le 1/2$.
+Otherwise take failing blow-ups with $R\downarrow0$, $b\downarrow0$
+and $M\uparrow\infty$. Cover the singular part of the limiting closed
+unit ball by finitely many open balls with arbitrarily small sum of
+$d$-powers, allowing a factor of three in their radii for recentering.
+On the compact remainder the preceding curvature bound applies.
+This proves the assertion. Starting with a finite cover, iterate on
+balls of radius greater than $r$. All terminal radii belong to $[br,r]$,
+and their $d$-powers have bounded sum. These balls cover the bad points
+with threshold $M/r$. A maximal $r$-separated subset of those points has
+cardinality $O_c(r^{-d})$ by ambient packing, and yields the desired
+cover (closed balls suffice). The area estimate follows by monotonicity.
+\end{proof}
+
+
+Choose connected smooth compact domains $P_i$ approximating $\overline\Omega$
+with walls $G_i=\partial P_i$. They agree with the given domain off shrinking
+neighborhoods of $\operatorname{Sing}\Gamma$, contain every compact subset
+of $\Omega$ eventually, and converge in volume and perimeter. Here and below
+agreement off shrinking neighborhoods means eventual agreement on every
+compact subset away from the singular set. To see existence, excise finitely
+many small open balls covering the singular set with sum of $n$-th powers
+of radii tending to zero. Take transverse faces by varying the radii slightly,
+retaining the cover. Round the resulting corners in arbitrarily small
+neighborhoods of the edges. For each fixed finite family the edges have
+zero $n$-area and rounding costs arbitrarily little area. In transverse
+defining coordinates one can replace the minimum of the defining functions
+by its smooth convolution at scale $\epsilon$, identical to the minimum
+where only one face is active with gap $>2\epsilon$. Its gradient is a
+convex combination of independent face gradients near a corner, bounded
+away from zero there. The changed portions are uniformly Lipschitz graphs
+in the common inward direction over shrinking neighborhoods of the edges.
+Retain the component through a fixed interior point. Every compact part of
+$\Omega$ connects to it in a larger compact part of $\Omega$, and every
+compact regular wall patch is reached by finitely many inner strips.
+Thus the discarded portions do not affect agreement on compact sets.
+The sphere areas bound the added perimeter before rounding, and lower
+semicontinuity gives convergence. In particular the area measures converge.
+Take $P_i=\overline\Omega$ if $\Gamma$ is smooth.
+
+
+
+\subsection{Relative min-max selection with conformal mass control}
+
+\begin{proof}[Proof of Lemma~\ref{collar:selection}]
+We specify the modification of the relative selection proof
+\cite[Lemma D.1, Steps 1--3]{Goel8}. The same argument with no metric
+change gives the usual annular selection. Fix $t$ and let $d_j\downarrow0$.
+At $t+d_j$ take minimizing families up to $o(d_j^2)$, perform the
+parameter reduction to dimension at most $m$ and use mass interpolation
+there with error $o(d_j^2)$. Denote these mass-continuous families by
+$\Psi_j^0$. All ensuing masses are at $t$ unless indicated. We have
+\[
+ \sup \mathbf M_t(\Psi_j^0)
+ \le w(t+d_j)+o(d_j^2)=w(t)+O(d_j).
+\]
+Apply the continuous free-boundary tightening at $t$, then the fixed-map
+discretization of Step 2 with mass fineness and cellwise varifold error
+$o(d_j^2)$. The latter tolerance can be chosen separately for every map.
+The interpolants detect the class and differ in mass norm from the
+corresponding vertices by $o(d_j^2)$ on each cell.
+
+Consider the compact set of all subsequential varifold limits of vertices
+of mass at least $w(t)-2d_j^2$. This set is nonempty by the preceding
+interpolation estimate and the definition of the width. Each such limit
+is stationary for fields tangent to the boundary. Indeed the mass loss
+in tightening tends to zero. The controlled tightening has uniformly
+positive loss outside each fixed neighborhood of the stationary set and
+flow time tending to zero on approach to that set. Thus the corresponding
+slices of $\Psi_j^0$ converge as varifolds to the same limit. They have
+$t$-mass at least $w(t)-2d_j^2-o(d_j^2)$. For their canonical
+representatives $T_j$,
+\[
+ nd_j\int\zeta\,d\||T_j|\|_{h_t}
+ \le \mathbf M_{t+d_j}(T_j)-\mathbf M_t(T_j)
+ \le w(t+d_j)-w(t)+O(d_j^2).
+\]
+This proves the desired estimate on the entire restricted set of limits.
+
+For clarity, almost minimization must be selected \emph{within} that set.
+If every member fails the annular condition, take the finite cover by
+deformation neighborhoods and the fixed minimum drop $\epsilon_*>0$
+of Step 3 of the cited proof, for this compact set. Use the high
+subcomplex generated by cells having a vertex of mass at least
+$w(t)-d_j^2$. Its closed star has every vertex above $w(t)-2d_j^2$
+for large $j$ by mass fineness, so all these vertices lie in the finite
+cover. The assignment of disjoint thickened annuli to incident cells
+and the anchor deformations of that step apply unchanged.
+Here are the size estimates explaining the shrinking threshold.
+The deformation step $\delta_j$ may be taken $o(d_j^2)$ and the
+coarse fineness is $o(d_j^2)$. At a refined vertex, at most $3^m$
+active faces change its mass. On each assigned annulus the difference
+from the anchor adds at most twice the mass distance to that anchor,
+bounded by $2m$ times the coarse fineness. The deformation at the
+anchor increases mass by at most $\delta_j$, and on the high
+subcomplex at least one anchor completes with drop $\epsilon_*$.
+Thus on that subcomplex the final mass is at most
+$w(t)+O(d_j)-\epsilon_*+o(d_j^2)$. Elsewhere the projected coarse
+vertex was below $w(t)-d_j^2$, and the increase is $o(d_j^2)$.
+The interpolated homotopy has final mass error $o(d_j^2)$ since
+its fineness is bounded by the coarse fineness plus $2\cdot3^m\delta_j$.
+Its initial face still detects the same class by the small filling
+identification of the covers in Step 3. This contradicts the width.
+The fixed completed drop here is important when the initial excess is
+larger than the high threshold.
+
+We prove \eqref{collar:outward} without excluding boundary mass.
+First let $X$ be supported compactly inside a relative open annulus
+of almost minimization. Extend the metric and the field smoothly to
+an exterior collar. The forward flow $\phi_\tau$ preserves the closed
+exterior for short positive time. Indeed the derivative of inward
+signed distance along $X$ is nonpositive at zero and is bounded above
+on the inside by a constant times that distance. This gives the
+assertion by Gronwall, including at points of tangency.
+
+If $\delta_{h_t}V(X)<0$, continuity of the first variation along the
+flow gives a uniform strictly negative mass derivative for short
+times $0\le\tau\le\tau_0$ on the approximating canonical boundaries
+$T_j$, for all large $j$. As in \cite[Lemma D.4, Step 2]{Goel8}, let
+$\pi$ be the identity on $P$ extended by normal projection of the
+exterior collar onto the face. The maps $\pi\circ\phi_\tau$ send
+$\partial P$ into $\partial P$. Their pushforwards of $T_j$ represent
+relative boundaries, since one can equivalently push forward the
+full boundary of the filling set and discard the part on $\partial P$.
+Their relative masses are at most the full masses of
+$(\phi_\tau)_\# T_j$, because projection changes only the part
+discarded on the face. For sufficiently small fixed $\tau_0$ the
+changes are supported in the annulus. The homotopy formula on the
+full boundaries, followed by passage to the relative quotient, gives
+arbitrarily fine flat steps for each $j$. The uniform terminal drop
+with no mass increase contradicts almost minimization.
+
+To globalize the inequality, fix $x\in\partial P$ and use Fermi
+coordinates $y$ centered at $x$, orthonormal at zero with last
+coordinate inward. Write $\rho=|y|$ and $M(s)=\|V\|_{h_t}(\rho<s)$
+in this chart. Free stationarity gives $M(s)=O_x(s^n)$.
+Indeed, the coordinate radial field $R=\sum y^j\partial_{y^j}$
+is tangent to the face. Uniformly in the plane $T$,
+$\operatorname{div}_T R=n+O_x(\rho)$ and
+$|R||\nabla\rho|\le \rho(1+C_x\rho)$. Test with $R$ times a
+nonincreasing radial cutoff equal to one up to $s$ and decreasing
+linearly to zero at $s+\epsilon$, using smooth approximation.
+For almost every $s$, letting $\epsilon\downarrow0$ gives
+\[
+ (n-C_xs)M(s)\le s(1+C_xs)M'(s).
+\]
+The singular part of the distributional derivative of $M$ is
+nonnegative. Thus $e^{C'_xs}s^{-n}M(s)$ is nondecreasing for
+small $s$ and sufficiently large $C'_x$, proving the bound.
+
+Every sufficiently small punctured Fermi ball about $x$ is covered
+by annuli of almost minimization centered at $x$. For an outward
+or tangent field compactly supported in the ball, cut it off to zero
+on $\rho\le s$ and to its original value on $\rho\ge2s$, with
+cutoff derivative $O_x(1/s)$. A nonnegative partition of unity on
+the remaining support expresses the field as a sum of fields to
+which the local inequality applies. The first variation error is
+$O_{x,X}(s^{n-1})$, tending to zero. Finally use a nonnegative
+partition of unity over these boundary balls and the open interior,
+where stationarity holds. This proves \eqref{collar:outward}.
+\end{proof}
+
+
+
+\subsection{Interior regularity and compactness under smooth metric convergence}
+
+\begin{proof}[Proof of Lemma~\ref{collar:interior}]
+We give the dimension changes to
+\cite[Proposition D.2 and Lemma D.3]{Goel8} and explain the use of relative
+cycles. In a selected interior annulus $A$, fix a closed subannulus or
+closed ball $K\Subset A$. From each approximant $\tau_j$ minimize relative
+mass among classes reachable by the defining deformations supported in
+$K$. Compactness of sets of bounded perimeter and lower semicontinuity
+give a minimizer $\tau_j^*$, since a sufficiently late member of the
+minimizing sequence reaches the limit by one last flat step. It differs
+from $\tau_j$ in mass by at most $\epsilon_j$ and inherits the deformation
+condition on $A$ by concatenation. Its varifold limit $V^*$ along a
+subsequence agrees with $V$ off $K$ and has the same total mass. It is
+stationary throughout the interior region. In $A$ a strictly decreasing
+first variation would give a fixed drop on $\tau_j^*$ by discretizing
+its flow, and off $K$ we use stationarity of $V$.
+
+In $\operatorname{int}K$ the minimizing boundaries are locally perimeter
+minimizing, since a change in a ball of volume less than $\delta_j$ has
+relative flat size less than $\delta_j$. They have optimal regularity
+by codimension-one perimeter regularity \cite{Fed70,Sim83}. They are
+stable on all of $\operatorname{int}K$ by the constrained minimum.
+A negative second variation with compact support there would give a
+decreasing flow, since they are stationary there. Their regular parts
+have the normal determined by the phase, so scalar stability holds.
+Schoen--Simon compactness \cite[Theorem 2]{SS81} gives integral stable
+replacements of optimal regularity in $\operatorname{int}K$.
+
+For any interior support point $x$ take a replacement on the closed
+annulus of radii $\rho/2,3\rho/2$ for $\rho$ sufficiently small.
+It must meet the closed annulus of radii $3\rho/4,5\rho/4$.
+Otherwise the nonempty part about $x$ could be isolated in a strictly
+convex ball, contradicting stationarity by the gradient of squared
+distance with a cutoff in the empty region. Monotonicity on a ball
+of radius $\rho/5$ in the replacement region gives a lower bound
+$C_x\rho^n$ for the original mass in $B_{2\rho}(x)$, since the two
+masses agree there. Allard rectifiability applies \cite{All72}.
+
+Along any blow-up giving a tangent $C$, replace on a fixed closed
+annulus $[a,b]$ in scaled coordinates. The limiting stationary
+replacement $C'$ agrees with $C$ inside $B_a$ and outside $\overline B_b$.
+The mass ratios there coincide with the constant tangent ratio by
+preservation of total mass on the replaced region. Hence the ratio is
+constant everywhere by monotonicity. Equality in monotonicity gives
+radial tangency for both limits, and testing by radial dilations times
+a scalar test function gives homogeneity of both weight measures.
+They therefore agree everywhere. On the open annulus, $C'$ is an
+integral varifold with singular dimension at most $n-7$, by applying
+stable compactness to a diagonal sequence of the rescaled minimizing
+boundaries above, with metrics converging smoothly on compact subsets.
+One takes the inner approximation so close at each scale that the
+varifold error on the rescaled closed annulus with a surrounding cutoff
+tends to zero. Thus $C$ also has positive integer density almost
+everywhere there. Allard rectifiability identifies it with $C'$ on
+the annulus since rectifiable varifolds are determined by their weights.
+This proves integrality of the original by considering its planar
+tangents almost everywhere. Moreover no tangent can have a junction
+of three or more distinct half-planes along an $(n-1)$-plane, as its
+singular set in an annulus would exceed dimension $n-7$. This excludes
+classical singularities \cite[Section 3, Remark (3)]{Wic14}.
+
+For any ambient field supported in an almost-minimizing annulus,
+negative second variation would persist along a short interval of the
+flow for the approximating boundaries. For each boundary choose the
+sign of time giving nonpositive initial derivative. The resulting fixed
+mass drop contradicts almost minimization. Thus stability holds under
+ambient fields on every such annulus. This gives stability in small
+punctured balls and then across the center by a radial cutoff with
+gradient energy $O(\rho^{n-2})$ by monotonicity. In the stationary
+second variation the acceleration term integrates to zero, leaving a
+quadratic expression in the field and its first derivatives.
+The local form of \cite[Theorem 1.3(i)]{BW19} explained in
+Lemma~\ref{collar:cover} now gives optimal regularity.
+
+For the compactness statement stationarity passes by smooth convergence.
+For any admissible list shrink its annuli slightly on both sides.
+The corresponding metric annuli remain admissible for large indices
+and contain the annuli shrunk twice as much. Indeed the normal charts
+converge on the compact margin, and the Gauss lemma up to first exit
+prevents shorter paths leaving those charts. Select a common stable
+index along a subsequence. On balls compactly inside the twice-shrunk
+annulus use scalar stability by the two-sidedness argument above and
+varying-metric stable compactness
+\cite[Theorem 2]{SS81}, see also \cite[Proposition 2.1 and Remark 2.2]{Li23}.
+The limit there is integral with optimal regularity. Ambient stability
+passes by the stationary second variation formula under smooth metric
+convergence. If initially given only on the regular part, extend it
+by the finite-cover energy cutoff above at each fixed index before
+taking the limit. As the shrinkage tends to zero one index recurs
+infinitely often, giving these conclusions throughout its original
+annulus. At each point the separated-list argument gives the conclusions
+on all sufficiently small concentric annuli. The punctured ball is a
+countable union of such annuli and the center has zero mass by
+monotonicity. Adding this point preserves the dimension bound, and
+stability extends across it as before.
+\end{proof}
+
+
+
+
+\subsection{Parity on a regular patch}
+
+We finish Theorem~\ref{collar:realization} by the local replacement
+argument of \cite[Appendix E, proof of Proposition 5.3(2)]{Goel8}.
+Let $\Sigma$ be a component
+of the limiting support, of multiplicity $k$. The regular part is
+connected by Lemma~\ref{core:decompose}.
+Take a relatively compact open neighborhood of $\Sigma$ in $U$
+disjoint from the other components. In a small regular patch, choose
+a list of admissible annuli contained in a coordinate neighborhood
+foliated by minimal disks with central disk on $\Sigma$. Such a
+foliation follows by writing the minimal graph equation on a small
+disk with constant boundary heights. The Dirichlet Jacobi operator
+is invertible there by the small-ball Poincar\'e inequality, and
+the derivative with boundary value one is positive by the maximum
+principle. The implicit function theorem gives the foliation after
+reducing the height range.
+
+Along a subsequence one fixed annulus works for the original relative
+almost-minimizing condition, since the metric is $g$ on the entire
+patch with a fixed margin. Choose a closed ball $K$ in that annulus
+centered on the central disk, strictly inside the foliated box.
+Apply the first two paragraphs of the proof of Lemma~\ref{collar:interior} at each
+index. The replacement varifolds have a subsequential limit $I'$
+in the interior, stationary also across $\partial K$, agreeing with
+$I$ off $K$. On the patch $I'$ equals $k|\Sigma|$. Indeed if its
+support reaches a positive leaf parameter in $K$, a largest such
+parameter is attained and the corresponding disk has all the
+support on one side. By \cite[Theorem 4(1)]{Whi10} the disk continues
+in the support past $K$, contradicting agreement there. Apply the
+same argument to a negative minimum, choosing the box with all
+disks crossing beyond $K$. Thus the support lies on the central disk,
+and tangency and constancy fix the multiplicity.
+
+Choose one minimizing boundary at each index so close to its replacement
+that these canonical boundaries converge as varifolds to $I$ on the
+chosen neighborhood. This is possible by diagonal approximation on
+interior compact sets. Their phases have locally bounded perimeter
+and converge subsequentially in local $L^1$ to a phase $D$ whose
+boundary is supported on $\Sigma$. In $\operatorname{int}K$ the
+canonical boundaries are stationary integral varifolds. Apply
+\cite[Theorem 1.1]{Whi09} locally there. For example, embed $N$
+isometrically into Euclidean space and take an open neighborhood
+of a smaller disk meeting the ambient manifold only inside
+$\operatorname{int}K$. The Euclidean first variations are locally
+bounded by the mass times a fixed embedding constant, and the local
+mod-$2$ boundaries of the chains vanish there. Local $L^1$ convergence
+of phases gives local flat convergence of their boundaries.
+It follows that $\partial[D]$ on the smaller patch has multiplicity
+$k\bmod 2$ on the disk. By constancy this parity holds on the whole
+connected regular part. If $k$ is odd, $D$ has opposite traces on
+the two sides everywhere on that regular part. The side occupied by
+$D$ gives a global unit normal, impossible for a one-sided component.
+This proves the theorem.
+
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AMM26}
+N.~S.~Aiex, S.~McCurdy, and P.~Minter,
+\emph{Quantitative estimates on the topology and singular set of prescribed mean curvature hypersurfaces},
+\href{https://arxiv.org/abs/2602.19804}{arXiv:2602.19804} (2026).
+
+\bibitem{All72}
+W.~K.~Allard,
+\emph{On the first variation of a varifold},
+Ann.\ of Math.\ (2) \textbf{95} (1972), 417--491.
+
+\bibitem{ATW93}
+F.~Almgren, J.~E.~Taylor, and L.~Wang,
+\emph{Curvature-driven flows: a variational approach},
+SIAM J.\ Control Optim.\ \textbf{31} (1993), 387--438.
+
+\bibitem{BW19}
+C.~Bellettini and N.~Wickramasekera,
+\emph{Stable prescribed-mean-curvature integral varifolds of codimension 1: regularity and compactness},
+\href{https://arxiv.org/abs/1902.09669v2}{arXiv:1902.09669v2} (2020).
+
+\bibitem{BDGG69}
+E.~Bombieri, E.~De~Giorgi, and E.~Giusti,
+\emph{Minimal cones and the Bernstein problem},
+Invent.\ Math.\ \textbf{7} (1969), 243--268.
+
+\bibitem{CGST26}
+R.~Caniato, M.~Gaudet, L.~Sarnataro, F.~Schulze, and T.~Talipov,
+\emph{Generic existence of a smooth minimal hypersurface under positive Ricci curvature in dimensions 9, 10, and 11},
+\href{https://arxiv.org/abs/2612.24833}{arXiv:2612.24833} (2026).
+
+\bibitem{CS04}
+P.~Cannarsa and C.~Sinestrari,
+\emph{Semiconcave Functions, Hamilton--Jacobi Equations, and Optimal Control},
+Progress in Nonlinear Differential Equations and Their Applications \textbf{58}, Birkh\"auser, 2004.
+
+\bibitem{CMS23}
+O.~Chodosh, C.~Mantoulidis, and F.~Schulze,
+\emph{Generic regularity for minimizing hypersurfaces in dimensions 9 and 10},
+\href{https://arxiv.org/abs/2302.02253}{arXiv:2302.02253} (2023).
+
+\bibitem{CMSW25}
+O.~Chodosh, C.~Mantoulidis, F.~Schulze, and Z.~Wang,
+\emph{Generic regularity for minimizing hypersurfaces in dimension 11},
+\href{https://arxiv.org/abs/2506.12852}{arXiv:2506.12852} (2025).
+
+\bibitem{Fed70}
+H.~Federer,
+\emph{The singular sets of area minimizing rectifiable currents with codimension one and of area minimizing flat chains modulo two with arbitrary codimension},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{76} (1970), 767--771.
+
+\bibitem{Goel8}
+D.~Goel,
+\emph{Every closed Riemannian 8-manifold contains infinitely many minimal hypersurfaces},
+version~2, \href{https://doi.org/10.5281/zenodo.25662775}{doi:10.5281/zenodo.25662775} (2026).
+
+\bibitem{Ilm96}
+T.~Ilmanen,
+\emph{A strong maximum principle for singular minimal hypersurfaces},
+Calc.\ Var.\ Partial Differential Equations \textbf{4} (1996), 443--467.
+
+\bibitem{IMN18}
+K.~Irie, F.~C.~Marques, and A.~Neves,
+\emph{Density of minimal hypersurfaces for generic metrics},
+Ann.\ of Math.\ (2) \textbf{187} (2018), 963--972.
+
+\bibitem{LZ21}
+M.~Li and X.~Zhou,
+\emph{Min-max theory for free boundary minimal hypersurfaces I---Regularity theory},
+J.\ Differential Geom.\ \textbf{118} (2021), 487--553; numbering as in \href{https://arxiv.org/abs/1611.02612}{arXiv:1611.02612} (2016).
+
+\bibitem{Li23}
+Y.~Li,
+\emph{Existence of infinitely many minimal hypersurfaces in higher-dimensional closed manifolds with generic metrics},
+J.\ Differential Geom.\ \textbf{124} (2023), 381--395.
+
+\bibitem{LW25}
+Y.~Li and Z.~Wang,
+\emph{Minimal hypersurfaces for generic metrics in dimension 8},
+Invent.\ Math.\ \textbf{240} (2025), 1193--1303.
+
+\bibitem{LMN18}
+Y.~Liokumovich, F.~C.~Marques, and A.~Neves,
+\emph{Weyl law for the volume spectrum},
+Ann.\ of Math.\ (2) \textbf{187} (2018), 933--961.
+
+\bibitem{Mag12}
+F.~Maggi,
+\emph{Sets of Finite Perimeter and Geometric Variational Problems: An Introduction to Geometric Measure Theory},
+Cambridge Studies in Advanced Mathematics \textbf{135}, Cambridge Univ.\ Press, 2012.
+
+\bibitem{MN16}
+F.~C.~Marques and A.~Neves,
+\emph{Topology of the space of cycles and existence of minimal varieties},
+Surveys in Differential Geometry \textbf{21} (2016), 165--177.
+
+\bibitem{MN17}
+F.~C.~Marques and A.~Neves,
+\emph{Existence of infinitely many minimal hypersurfaces in positive Ricci curvature},
+Invent.\ Math.\ \textbf{209} (2017), 577--616.
+
+\bibitem{MNS19}
+F.~C.~Marques, A.~Neves, and A.~Song,
+\emph{Equidistribution of minimal hypersurfaces for generic metrics},
+Invent.\ Math.\ \textbf{216} (2019), 421--443.
+
+\bibitem{NV20}
+A.~Naber and D.~Valtorta,
+\emph{The singular structure and regularity of stationary varifolds},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{22} (2020), 3305--3382.
+
+\bibitem{Pit81}
+J.~T.~Pitts,
+\emph{Existence and Regularity of Minimal Surfaces on Riemannian Manifolds},
+Mathematical Notes \textbf{27}, Princeton Univ.\ Press, 1981.
+
+\bibitem{SS81}
+R.~Schoen and L.~Simon,
+\emph{Regularity of stable minimal hypersurfaces},
+Comm.\ Pure Appl.\ Math.\ \textbf{34} (1981), 741--797.
+
+\bibitem{Sim83}
+L.~Simon,
+\emph{Lectures on Geometric Measure Theory},
+Proceedings of the Centre for Mathematical Analysis \textbf{3}, Australian National Univ., Canberra, 1983.
+
+\bibitem{Sim68}
+J.~Simons,
+\emph{Minimal varieties in Riemannian manifolds},
+Ann.\ of Math.\ (2) \textbf{88} (1968), 62--105.
+
+\bibitem{SW89}
+B.~Solomon and B.~White,
+\emph{A strong maximum principle for varifolds that are stationary with respect to even parametric elliptic functionals},
+Indiana Univ.\ Math.\ J.\ \textbf{38} (1989), 683--691.
+
+\bibitem{Son23}
+A.~Song,
+\emph{Existence of infinitely many minimal hypersurfaces in closed manifolds},
+Ann.\ of Math.\ (2) \textbf{197} (2023), 859--895.
+
+\bibitem{Whi09}
+B.~White,
+\emph{Currents and flat chains associated to varifolds, with an application to mean curvature flow},
+Duke Math.\ J.\ \textbf{148} (2009), 41--62.
+
+\bibitem{Whi10}
+B.~White,
+\emph{The maximum principle for minimal varieties of arbitrary codimension},
+Comm.\ Anal.\ Geom.\ \textbf{18} (2010), 421--432.
+
+\bibitem{Wic14}
+N.~Wickramasekera,
+\emph{A general regularity theory for stable codimension 1 integral varifolds},
+Ann.\ of Math.\ (2) \textbf{179} (2014), 843--1007.
+
+\bibitem{Yau82}
+S.-T.~Yau,
+\emph{Problem section}, in: Seminar on Differential Geometry,
+Ann.\ of Math.\ Stud.\ \textbf{102}, Princeton Univ.\ Press, 1982, pp.~669--706.
+
+\bibitem{Zho20}
+X.~Zhou,
+\emph{On the Multiplicity One Conjecture in min-max theory},
+Ann.\ of Math.\ (2) \textbf{192} (2020), 767--820.
+\end{thebibliography}
+
+\end{document}
